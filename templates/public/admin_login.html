@@ -1,0 +1,106 @@
+{% extends "public/base.html" %}
+
+{% block title %}Admin Login | Huckberry{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center px-4">
+    <div class="max-w-md w-full bg-surface-dark rounded-2xl border border-white/10 p-8">
+        <div class="text-center mb-8">
+            <div class="h-16 w-16 mx-auto bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                <span class="material-symbols-outlined text-primary text-3xl">admin_panel_settings</span>
+            </div>
+            <h2 class="text-2xl font-bold text-white">Admin Login</h2>
+            <p class="text-gray-400 mt-2">Access your store management panel</p>
+        </div>
+        
+        <form method="POST" action="/admin-panel/login" class="space-y-6">
+            {% if error %}
+            <div class="bg-red-500/10 border border-red-500/20 rounded-lg p-4">
+                <p class="text-red-400 text-sm">{{ error }}</p>
+            </div>
+            {% endif %}
+            
+            <div>
+                <label for="username" class="block text-sm font-medium text-gray-300 mb-2">
+                    Username
+                </label>
+                <input type="text" id="username" name="username" required 
+                       placeholder="Enter admin username"
+                       class="w-full rounded-lg border-0 bg-white/5 py-3 px-4 text-white ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-primary">
+            </div>
+            
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-300 mb-2">
+                    Password
+                </label>
+                <input type="password" id="password" name="password" required 
+                       placeholder="Enter password"
+                       class="w-full rounded-lg border-0 bg-white/5 py-3 px-4 text-white ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-primary">
+            </div>
+            
+            <button type="submit" 
+                    class="w-full bg-primary text-background-dark font-bold py-3 px-4 rounded-lg hover:bg-white transition-colors">
+                Sign In to Admin Panel
+            </button>
+            
+            <div class="text-center">
+                <a href="/" class="text-sm text-gray-400 hover:text-white transition-colors">
+                    ← Back to Store
+                </a>
+            </div>
+        </form>
+        
+        <div class="mt-6 p-4 bg-surface-dark border border-white/10 rounded-lg">
+            <p class="text-xs text-gray-400 text-center">
+                Contact the main administrator for login credentials
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Focus on username field
+    const usernameField = document.getElementById('username');
+    if (usernameField) {
+        usernameField.focus();
+    }
+    
+    // Handle Enter key to submit form
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && !e.target.matches('button, a')) {
+            const submitButton = document.querySelector('button[type="submit"]');
+            if (submitButton) {
+                e.preventDefault();
+                submitButton.click();
+            }
+        }
+    });
+    
+    // Add animation for error
+    const errorDiv = document.querySelector('[class*="bg-red-500"]');
+    if (errorDiv) {
+        errorDiv.classList.add('shake');
+    }
+});
+</script>
+
+<style>
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+
+input:focus {
+    outline: 2px solid #D4A373;
+    outline-offset: 2px;
+}
+</style>
+{% endblock %}

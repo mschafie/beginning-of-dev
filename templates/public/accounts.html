@@ -1,0 +1,680 @@
+{% extends "public/base.html" %}
+{% block title %}My Account | Huckberry{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    
+    {% if not is_authenticated %}
+    <!-- Login/Register Forms -->
+    <div id="auth-container" class="mx-auto max-w-5xl">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            
+            <!-- Login Section -->
+            <div class="bg-surface-dark p-8 rounded-2xl border border-white/10 shadow-2xl">
+                
+                <!-- Login Type Tabs -->
+                <div class="flex mb-6 bg-white/5 rounded-xl p-1">
+                    <button id="customer-tab" onclick="switchLoginTab('customer')" 
+                            class="flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-all duration-200 bg-primary text-background-dark">
+                        <span class="flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-sm">person</span>
+                            Customer
+                        </span>
+                    </button>
+                    <button id="admin-tab" onclick="switchLoginTab('admin')" 
+                            class="flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-all duration-200 text-gray-400 hover:text-white">
+                        <span class="flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-sm">admin_panel_settings</span>
+                            Admin
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Customer Login Form -->
+                <div id="customer-login-form">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="h-12 w-12 bg-primary/20 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary">login</span>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Welcome Back</h2>
+                            <p class="text-gray-400 text-sm">Sign in to your account</p>
+                        </div>
+                    </div>
+                    
+                    <form method="POST" action="/account/login" class="space-y-6">
+                        {% if error and 'login' in request.url.path %}
+                        <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-4 animate-pulse">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-red-400 text-sm">error</span>
+                                <p class="text-red-400 text-sm font-medium">{{ error }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label for="login-email" class="block text-sm font-medium text-gray-300 mb-2">
+                                    <span class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-gray-400 text-sm">mail</span>
+                                        Email Address
+                                    </span>
+                                </label>
+                                <input id="login-email" name="email" type="email" required 
+                                       placeholder="you@example.com"
+                                       class="w-full rounded-xl border-0 bg-white/5 py-3.5 px-4 text-white shadow-lg ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background-dark transition-all duration-200 placeholder:text-gray-500">
+                            </div>
+                            
+                            <div>
+                                <label for="login-password" class="block text-sm font-medium text-gray-300 mb-2">
+                                    <span class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-gray-400 text-sm">key</span>
+                                        Password
+                                    </span>
+                                </label>
+                                <input id="login-password" name="password" type="password" required 
+                                       placeholder="Enter your password"
+                                       class="w-full rounded-xl border-0 bg-white/5 py-3.5 px-4 text-white shadow-lg ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background-dark transition-all duration-200 placeholder:text-gray-500">
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between pt-2">
+                            <a href="#" class="text-sm text-primary hover:text-white transition-colors">
+                                Forgot password?
+                            </a>
+                        </div>
+                        
+                        <button type="submit" class="w-full rounded-xl bg-primary px-4 py-3.5 text-sm font-bold text-background-dark hover:bg-primary/90 transition-all duration-200 transform hover:-translate-y-0.5 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                            Sign In to Your Account
+                        </button>
+                        
+                        <div class="text-center pt-4">
+                            <p class="text-sm text-gray-400">
+                                Don't have an account? 
+                                <a href="#register" class="text-primary hover:text-white font-medium ml-1">
+                                    Create one now
+                                </a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Admin Login Form (Hidden by default) -->
+                <div id="admin-login-form" class="hidden">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="h-12 w-12 bg-red-500/20 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-red-400">shield_person</span>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white">Admin Access</h2>
+                            <p class="text-gray-400 text-sm">Sign in to the admin panel</p>
+                        </div>
+                    </div>
+                    
+                    <form method="POST" action="/admin-panel/login" class="space-y-6">
+                        <div class="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-yellow-400 text-sm">info</span>
+                                <p class="text-yellow-400 text-sm">This area is for authorized administrators only.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label for="admin-username" class="block text-sm font-medium text-gray-300 mb-2">
+                                    <span class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-gray-400 text-sm">badge</span>
+                                        Admin Username
+                                    </span>
+                                </label>
+                                <input id="admin-username" name="username" type="text" required 
+                                       placeholder="Enter admin username"
+                                       class="w-full rounded-xl border-0 bg-white/5 py-3.5 px-4 text-white shadow-lg ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-background-dark transition-all duration-200 placeholder:text-gray-500">
+                            </div>
+                            
+                            <div>
+                                <label for="admin-password" class="block text-sm font-medium text-gray-300 mb-2">
+                                    <span class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-gray-400 text-sm">key</span>
+                                        Password
+                                    </span>
+                                </label>
+                                <input id="admin-password" name="password" type="password" required 
+                                       placeholder="Enter admin password"
+                                       class="w-full rounded-xl border-0 bg-white/5 py-3.5 px-4 text-white shadow-lg ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-background-dark transition-all duration-200 placeholder:text-gray-500">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="w-full rounded-xl bg-red-500 px-4 py-3.5 text-sm font-bold text-white hover:bg-red-600 transition-all duration-200 transform hover:-translate-y-0.5 shadow-lg shadow-red-500/20 hover:shadow-xl hover:shadow-red-500/30 flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-lg">admin_panel_settings</span>
+                            Access Admin Panel
+                        </button>
+                        
+                        <div class="text-center pt-4">
+                            <p class="text-sm text-gray-400">
+                                Not an admin? 
+                                <button type="button" onclick="switchLoginTab('customer')" class="text-primary hover:text-white font-medium ml-1">
+                                    Sign in as customer
+                                </button>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Register Section -->
+            <div class="bg-gradient-to-br from-surface-dark to-surface-dark/50 p-8 rounded-2xl border border-white/10 shadow-2xl">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="h-12 w-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                        <span class="material-symbols-outlined text-blue-400">person_add</span>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Join Huckberry</h2>
+                        <p class="text-gray-400 text-sm">Create your outdoor adventure account</p>
+                    </div>
+                </div>
+                
+                <div class="mb-6 p-4 bg-blue-500/10 border border-blue-500/20 rounded-xl">
+                    <p class="text-blue-400 text-sm flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span>Track orders, faster checkout, and exclusive member offers</span>
+                    </p>
+                </div>
+                
+                <form method="POST" action="/account/register" class="space-y-6">
+                    {% if error and 'register' in request.url.path %}
+                    <div class="bg-red-500/10 border border-red-500/30 rounded-xl p-4 animate-pulse">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-red-400 text-sm">error</span>
+                            <p class="text-red-400 text-sm font-medium">{{ error }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="register-firstname" class="block text-sm font-medium text-gray-300 mb-2">
+                                First Name
+                            </label>
+                            <input id="register-firstname" name="first_name" type="text" required
+                                   placeholder="John"
+                                   class="w-full rounded-xl border-0 bg-white/5 py-3.5 px-4 text-white shadow-lg ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background-dark transition-all duration-200 placeholder:text-gray-500">
+                        </div>
+                        
+                        <div>
+                            <label for="register-lastname" class="block text-sm font-medium text-gray-300 mb-2">
+                                Last Name
+                            </label>
+                            <input id="register-lastname" name="last_name" type="text" required
+                                   placeholder="Doe"
+                                   class="w-full rounded-xl border-0 bg-white/5 py-3.5 px-4 text-white shadow-lg ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background-dark transition-all duration-200 placeholder:text-gray-500">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="register-email" class="block text-sm font-medium text-gray-300 mb-2">
+                            <span class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gray-400 text-sm">mail</span>
+                                Email Address
+                            </span>
+                        </label>
+                        <input id="register-email" name="email" type="email" required 
+                               placeholder="john.doe@example.com"
+                               class="w-full rounded-xl border-0 bg-white/5 py-3.5 px-4 text-white shadow-lg ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background-dark transition-all duration-200 placeholder:text-gray-500">
+                    </div>
+                    
+                    <div>
+                        <label for="register-password" class="block text-sm font-medium text-gray-300 mb-2">
+                            <span class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gray-400 text-sm">lock</span>
+                                Password
+                                <span class="text-xs text-gray-500 ml-auto">(min. 6 characters)</span>
+                            </span>
+                        </label>
+                        <input id="register-password" name="password" type="password" required minlength="6"
+                               placeholder="Create a strong password"
+                               class="w-full rounded-xl border-0 bg-white/5 py-3.5 px-4 text-white shadow-lg ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background-dark transition-all duration-200 placeholder:text-gray-500">
+                        <p class="text-xs text-gray-500 mt-2">
+                            Use at least 6 characters with letters and numbers for better security
+                        </p>
+                    </div>
+                    
+                    <div class="flex items-start gap-3 pt-2">
+                        <input id="terms" name="terms" type="checkbox" required
+                               class="mt-1 h-4 w-4 rounded border-white/20 bg-white/5 text-primary focus:ring-primary focus:ring-offset-0">
+                        <label for="terms" class="text-sm text-gray-400">
+                            I agree to the 
+                            <a href="#" class="text-primary hover:text-white">Terms of Service</a> 
+                            and 
+                            <a href="#" class="text-primary hover:text-white">Privacy Policy</a>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-start gap-3 pt-2">
+                        <input id="newsletter" name="newsletter" type="checkbox"
+                               class="mt-1 h-4 w-4 rounded border-white/20 bg-white/5 text-primary focus:ring-primary focus:ring-offset-0">
+                        <label for="newsletter" class="text-sm text-gray-400">
+                            Send me exclusive offers, new product updates, and adventure tips
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 px-4 py-3.5 text-sm font-bold text-white hover:from-blue-700 hover:to-blue-600 transition-all duration-200 transform hover:-translate-y-0.5 shadow-lg shadow-blue-500/20 hover:shadow-xl hover:shadow-blue-500/30 flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-lg">how_to_reg</span>
+                        Create My Adventure Account
+                    </button>
+                    
+                    <div class="text-center pt-4 border-t border-white/10">
+                        <p class="text-sm text-gray-400">
+                            Already have an account? 
+                            <a href="#login" class="text-primary hover:text-white font-medium ml-1">
+                                Sign in here
+                            </a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Benefits Section -->
+        <div class="mt-16 text-center">
+            <h3 class="text-xl font-bold text-white mb-8">Why Join Huckberry?</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-surface-dark/50 rounded-2xl border border-white/10">
+                    <div class="h-12 w-12 bg-green-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <span class="material-symbols-outlined text-green-400">local_shipping</span>
+                    </div>
+                    <h4 class="font-bold text-white mb-2">Fast Checkout</h4>
+                    <p class="text-gray-400 text-sm">Save your details for quicker purchases</p>
+                </div>
+                <div class="p-6 bg-surface-dark/50 rounded-2xl border border-white/10">
+                    <div class="h-12 w-12 bg-purple-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <span class="material-symbols-outlined text-purple-400">track_changes</span>
+                    </div>
+                    <h4 class="font-bold text-white mb-2">Order Tracking</h4>
+                    <p class="text-gray-400 text-sm">Monitor your gear from warehouse to trail</p>
+                </div>
+                <div class="p-6 bg-surface-dark/50 rounded-2xl border border-white/10">
+                    <div class="h-12 w-12 bg-orange-500/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <span class="material-symbols-outlined text-orange-400">camping</span>
+                    </div>
+                    <h4 class="font-bold text-white mb-2">Member Rewards</h4>
+                    <p class="text-gray-400 text-sm">Exclusive offers for outdoor enthusiasts</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <!-- User Dashboard (Logged In) -->
+    <div id="dashboard-container">
+        <!-- Welcome Header -->
+        <div class="bg-gradient-to-r from-primary/20 to-blue-500/10 rounded-2xl p-8 mb-8 border border-primary/30">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="h-16 w-16 bg-gradient-to-br from-primary to-blue-500 rounded-full flex items-center justify-center text-2xl font-bold text-white shadow-lg">
+                        {% if user_first_name and user_first_name|length > 0 %}{{ user_first_name[0]|upper }}{% elif user_email and user_email|length > 0 %}{{ user_email[0]|upper }}{% else %}U{% endif %}
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold tracking-tight text-white">
+                            Welcome back{% if user_first_name %}, {{ user_first_name }}{% endif %}!
+                        </h1>
+                        <p class="mt-1 text-gray-300">
+                            Ready for your next adventure? 
+                            <span class="text-primary font-medium">{{ user_email|default('', true) }}</span>
+                        </p>
+                    </div>
+                </div>
+                <form method="POST" action="/account/logout" class="mt-4 md:mt-0">
+                    <button type="submit" class="rounded-xl bg-white/5 px-6 py-3 text-sm font-medium text-white hover:bg-white/10 transition-all duration-200 border border-white/10 hover:border-white/20 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">logout</span>
+                        Sign Out
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                <div class="bg-background-dark/50 rounded-xl p-4 border border-white/10">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-400">Total Orders</p>
+                            <p class="text-2xl font-bold text-white">{{ total_orders|default(0, true) }}</p>
+                        </div>
+                        <span class="material-symbols-outlined text-primary">shopping_bag</span>
+                    </div>
+                </div>
+                <div class="bg-background-dark/50 rounded-xl p-4 border border-white/10">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-400">Wishlist Items</p>
+                            <p class="text-2xl font-bold text-white">{{ wishlist_count|default(0, true) }}</p>
+                        </div>
+                        <span class="material-symbols-outlined text-red-400">favorite</span>
+                    </div>
+                </div>
+                <div class="bg-background-dark/50 rounded-xl p-4 border border-white/10">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-400">Member Since</p>
+                            <p class="text-lg font-bold text-white">{{ member_since|default('Recently', true) }}</p>
+                        </div>
+                        <span class="material-symbols-outlined text-green-400">calendar_month</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Navigation -->
+        <div class="flex overflow-x-auto mb-8 pb-2 border-b border-white/10">
+            <button onclick="showTab('orders')" id="tab-orders" class="tab-btn px-6 py-3 text-sm font-medium text-primary border-b-2 border-primary whitespace-nowrap">
+                Order History
+            </button>
+            <button onclick="showTab('password')" id="tab-password" class="tab-btn px-6 py-3 text-sm font-medium text-gray-400 hover:text-white transition-colors whitespace-nowrap border-b-2 border-transparent">
+                Change Password
+            </button>
+            <button class="px-6 py-3 text-sm font-medium text-gray-400 hover:text-white transition-colors whitespace-nowrap">
+                Account Details
+            </button>
+            <button class="px-6 py-3 text-sm font-medium text-gray-400 hover:text-white transition-colors whitespace-nowrap">
+                Address Book
+            </button>
+        </div>
+
+        <!-- Order History Tab -->
+        <div id="content-orders" class="tab-content mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-bold text-white">Recent Orders</h2>
+                <a href="/category" class="text-sm text-primary hover:text-white font-medium flex items-center gap-1">
+                    Continue Shopping
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+            
+            <div id="orders-list" class="space-y-4">
+                <!-- Orders loaded via JavaScript -->
+            </div>
+            
+            <div id="no-orders-msg" class="hidden text-center py-16 bg-surface-dark/30 rounded-2xl border border-dashed border-white/10">
+                <div class="h-20 w-20 mx-auto bg-white/5 rounded-full flex items-center justify-center mb-6">
+                    <span class="material-symbols-outlined text-gray-500 text-3xl">package</span>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-3">No Orders Yet</h3>
+                <p class="text-gray-400 mb-6 max-w-md mx-auto">
+                    Your adventure gear is waiting! Explore our collection of premium outdoor equipment.
+                </p>
+                <a href="/category" class="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-background-dark hover:bg-primary/90 transition-colors">
+                    <span class="material-symbols-outlined">explore</span>
+                    Start Shopping
+                </a>
+            </div>
+        </div>
+
+        <!-- Change Password Tab -->
+        <div id="content-password" class="tab-content mb-8 hidden">
+            <div class="max-w-md">
+                <h2 class="text-xl font-bold text-white mb-6">Change Password</h2>
+                
+                <div id="password-message" class="hidden mb-4 p-4 rounded-xl"></div>
+                
+                <form id="change-password-form" class="space-y-4">
+                    <div>
+                        <label for="current-password" class="block text-sm font-medium text-gray-300 mb-2">
+                            Current Password
+                        </label>
+                        <input type="password" id="current-password" name="current_password" required
+                               class="w-full rounded-xl border-0 bg-white/5 py-3.5 px-4 text-white shadow-lg ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-primary transition-all placeholder:text-gray-500"
+                               placeholder="Enter current password">
+                    </div>
+                    
+                    <div>
+                        <label for="new-password" class="block text-sm font-medium text-gray-300 mb-2">
+                            New Password
+                        </label>
+                        <input type="password" id="new-password" name="new_password" required minlength="6"
+                               class="w-full rounded-xl border-0 bg-white/5 py-3.5 px-4 text-white shadow-lg ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-primary transition-all placeholder:text-gray-500"
+                               placeholder="Enter new password (min 6 characters)">
+                    </div>
+                    
+                    <div>
+                        <label for="confirm-password" class="block text-sm font-medium text-gray-300 mb-2">
+                            Confirm New Password
+                        </label>
+                        <input type="password" id="confirm-password" name="confirm_password" required minlength="6"
+                               class="w-full rounded-xl border-0 bg-white/5 py-3.5 px-4 text-white shadow-lg ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-primary transition-all placeholder:text-gray-500"
+                               placeholder="Confirm new password">
+                    </div>
+                    
+                    <button type="submit" class="w-full rounded-xl bg-primary px-4 py-3.5 text-sm font-bold text-background-dark hover:bg-primary/90 transition-all flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined">lock_reset</span>
+                        Update Password
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    <!-- User data for JavaScript -->
+    <div id="user-data" 
+         data-email="{{ user_email|default('', true) }}" 
+         data-first-name="{{ user_first_name|default('', true) }}"
+         class="hidden"></div>
+    {% endif %}
+</div>
+
+<script>
+/* eslint-disable */
+// @ts-nocheck
+(function() {
+    'use strict';
+    
+    var userDataEl = document.getElementById('user-data');
+    if (userDataEl && userDataEl.dataset.email) {
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchOrders(userDataEl.dataset.email);
+        });
+    }
+
+    function fetchOrders(email) {
+        fetch('/purchases/customer/' + encodeURIComponent(email))
+            .then(function(response) {
+                if (response.ok) {
+                    return response.json();
+                }
+                throw new Error('Failed to fetch orders');
+            })
+            .then(function(orders) {
+                var ordersList = document.getElementById('orders-list');
+                var noOrdersMsg = document.getElementById('no-orders-msg');
+                
+                if (!orders || orders.length === 0) {
+                    ordersList.innerHTML = '';
+                    noOrdersMsg.classList.remove('hidden');
+                } else {
+                    noOrdersMsg.classList.add('hidden');
+                    
+                    var ordersHTML = '';
+                    orders.forEach(function(order) {
+                        var orderId = order.purchase_id || 'N/A';
+                        var orderDate = order.timestamp ? new Date(order.timestamp).toLocaleDateString() : 'Date not available';
+                        var orderStatus = order.status || 'pending';
+                        var orderTotal = (order.total_amount || 0).toFixed(2);
+                        
+                        var statusClass = 'bg-yellow-500/20 text-yellow-400';
+                        if (orderStatus === 'delivered') {
+                            statusClass = 'bg-green-500/20 text-green-400';
+                        } else if (orderStatus === 'shipped') {
+                            statusClass = 'bg-blue-500/20 text-blue-400';
+                        } else if (orderStatus === 'cancelled') {
+                            statusClass = 'bg-red-500/20 text-red-400';
+                        }
+                        
+                        ordersHTML += '<div class="bg-surface-dark rounded-xl border border-white/10 p-6">';
+                        ordersHTML += '<div class="flex justify-between items-start mb-4">';
+                        ordersHTML += '<div>';
+                        ordersHTML += '<h3 class="text-lg font-bold text-white">Order #' + orderId + '</h3>';
+                        ordersHTML += '<p class="text-sm text-gray-400">' + orderDate + '</p>';
+                        ordersHTML += '</div>';
+                        ordersHTML += '<div class="flex items-center gap-3">';
+                        ordersHTML += '<span class="px-3 py-1 text-xs rounded-full ' + statusClass + '">' + orderStatus + '</span>';
+                        ordersHTML += '<span class="text-lg font-bold text-primary">$' + orderTotal + '</span>';
+                        ordersHTML += '</div></div>';
+                        
+                        ordersHTML += '<div class="space-y-3">';
+                        var items = order.items || [];
+                        items.forEach(function(item) {
+                            var productId = item.product_id || 'Unknown Product';
+                            var quantity = item.quantity || 1;
+                            var size = item.selected_size ? ' • Size: ' + item.selected_size : '';
+                            var color = item.selected_color ? ' • Color: ' + item.selected_color : '';
+                            
+                            ordersHTML += '<div class="flex justify-between items-center py-2 border-b border-white/5 last:border-0">';
+                            ordersHTML += '<div class="flex items-center gap-3">';
+                            ordersHTML += '<div class="h-10 w-10 bg-gray-800 rounded"></div>';
+                            ordersHTML += '<div>';
+                            ordersHTML += '<p class="text-sm text-white">' + productId + '</p>';
+                            ordersHTML += '<p class="text-xs text-gray-400">Qty: ' + quantity + size + color + '</p>';
+                            ordersHTML += '</div></div></div>';
+                        });
+                        ordersHTML += '</div></div>';
+                    });
+                    
+                    ordersList.innerHTML = ordersHTML;
+                }
+            })
+            .catch(function(error) {
+                console.error("Error fetching orders:", error);
+                var noOrdersMsg = document.getElementById('no-orders-msg');
+                if (noOrdersMsg) {
+                    noOrdersMsg.classList.remove('hidden');
+                }
+            });
+    }
+})();
+
+// ==================== LOGIN TAB SWITCHING ====================
+function switchLoginTab(tab) {
+    const customerTab = document.getElementById('customer-tab');
+    const adminTab = document.getElementById('admin-tab');
+    const customerForm = document.getElementById('customer-login-form');
+    const adminForm = document.getElementById('admin-login-form');
+    
+    if (tab === 'customer') {
+        // Activate customer tab
+        customerTab.classList.add('bg-primary', 'text-background-dark');
+        customerTab.classList.remove('text-gray-400', 'hover:text-white');
+        
+        // Deactivate admin tab
+        adminTab.classList.remove('bg-red-500', 'text-white');
+        adminTab.classList.add('text-gray-400', 'hover:text-white');
+        
+        // Show customer form, hide admin form
+        customerForm.classList.remove('hidden');
+        adminForm.classList.add('hidden');
+    } else {
+        // Activate admin tab
+        adminTab.classList.add('bg-red-500', 'text-white');
+        adminTab.classList.remove('text-gray-400', 'hover:text-white');
+        
+        // Deactivate customer tab
+        customerTab.classList.remove('bg-primary', 'text-background-dark');
+        customerTab.classList.add('text-gray-400', 'hover:text-white');
+        
+        // Show admin form, hide customer form
+        adminForm.classList.remove('hidden');
+        customerForm.classList.add('hidden');
+    }
+}
+
+// Check URL params for admin login redirect
+document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('admin') === 'true') {
+        switchLoginTab('admin');
+    }
+});
+
+// ==================== DASHBOARD TAB SWITCHING ====================
+function showTab(tabName) {
+    // Hide all tab contents
+    document.querySelectorAll('.tab-content').forEach(function(content) {
+        content.classList.add('hidden');
+    });
+    
+    // Remove active state from all tab buttons
+    document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.classList.remove('text-primary', 'border-primary');
+        btn.classList.add('text-gray-400', 'border-transparent');
+    });
+    
+    // Show selected tab content
+    var contentEl = document.getElementById('content-' + tabName);
+    if (contentEl) {
+        contentEl.classList.remove('hidden');
+    }
+    
+    // Activate selected tab button
+    var tabEl = document.getElementById('tab-' + tabName);
+    if (tabEl) {
+        tabEl.classList.remove('text-gray-400', 'border-transparent');
+        tabEl.classList.add('text-primary', 'border-primary');
+    }
+}
+
+// ==================== PASSWORD CHANGE ====================
+document.getElementById('change-password-form')?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const currentPassword = document.getElementById('current-password').value;
+    const newPassword = document.getElementById('new-password').value;
+    const confirmPassword = document.getElementById('confirm-password').value;
+    const messageDiv = document.getElementById('password-message');
+    
+    // Client-side validation
+    if (newPassword.length < 6) {
+        showPasswordMessage('New password must be at least 6 characters', 'error');
+        return;
+    }
+    
+    if (newPassword !== confirmPassword) {
+        showPasswordMessage('New passwords do not match', 'error');
+        return;
+    }
+    
+    try {
+        const formData = new FormData();
+        formData.append('current_password', currentPassword);
+        formData.append('new_password', newPassword);
+        formData.append('confirm_password', confirmPassword);
+        
+        const response = await fetch('/account/change-password', {
+            method: 'POST',
+            body: formData
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            showPasswordMessage('Password changed successfully!', 'success');
+            document.getElementById('change-password-form').reset();
+        } else {
+            showPasswordMessage(result.error || 'Failed to change password', 'error');
+        }
+    } catch (error) {
+        showPasswordMessage('An error occurred. Please try again.', 'error');
+    }
+});
+
+function showPasswordMessage(message, type) {
+    const messageDiv = document.getElementById('password-message');
+    messageDiv.classList.remove('hidden', 'bg-green-500/10', 'border-green-500/30', 'text-green-400', 'bg-red-500/10', 'border-red-500/30', 'text-red-400');
+    
+    if (type === 'success') {
+        messageDiv.classList.add('bg-green-500/10', 'border', 'border-green-500/30', 'text-green-400');
+    } else {
+        messageDiv.classList.add('bg-red-500/10', 'border', 'border-red-500/30', 'text-red-400');
+    }
+    
+    messageDiv.textContent = message;
+}
+</script>
+{% endblock %}

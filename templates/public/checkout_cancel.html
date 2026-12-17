@@ -1,0 +1,73 @@
+{% extends "public/base.html" %}
+{% block title %}Payment Cancelled | Huckberry{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-background-dark flex items-center justify-center px-4 py-16">
+    <div class="max-w-md w-full text-center">
+        
+        <!-- Icon -->
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-yellow-500/20 mb-6">
+            <span class="material-symbols-outlined text-yellow-500 text-5xl">shopping_cart_checkout</span>
+        </div>
+        
+        <h1 class="text-3xl font-bold text-white mb-4">Payment Cancelled</h1>
+        <p class="text-gray-400 mb-8">
+            Your payment was cancelled. Don't worry – your cart items have been saved and no charges were made.
+        </p>
+
+        <!-- Info Card -->
+        <div class="bg-surface-dark rounded-xl border border-white/10 p-6 mb-8 text-left">
+            <h3 class="text-white font-medium mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">info</span>
+                What happened?
+            </h3>
+            <ul class="space-y-3 text-sm text-gray-400">
+                <li class="flex items-start gap-2">
+                    <span class="text-green-500">✓</span>
+                    <span>Your cart items are still saved</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-green-500">✓</span>
+                    <span>No payment was processed</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-green-500">✓</span>
+                    <span>You can try again anytime</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Actions -->
+        <div class="space-y-4">
+            <a href="/checkout" class="block w-full rounded-md bg-primary px-4 py-3 text-base font-bold text-background-dark hover:bg-white transition-colors">
+                Try Again
+            </a>
+            <a href="/cart" class="block w-full rounded-md bg-white/10 px-4 py-3 text-base font-medium text-white hover:bg-white/20 transition-colors">
+                Return to Cart
+            </a>
+            <a href="/category" class="block text-gray-400 hover:text-white transition-colors text-sm mt-4">
+                ← Continue Shopping
+            </a>
+        </div>
+
+        <!-- Help Text -->
+        <p class="text-gray-500 text-sm mt-8">
+            Having trouble? 
+            <a href="mailto:support@huckberry.com" class="text-primary hover:underline">Contact Support</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Restore cart from backup if available
+document.addEventListener('DOMContentLoaded', function() {
+    const cartBackup = localStorage.getItem('cart_backup');
+    if (cartBackup) {
+        localStorage.setItem('cart', cartBackup);
+        localStorage.removeItem('cart_backup');
+    }
+});
+</script>
+{% endblock %}

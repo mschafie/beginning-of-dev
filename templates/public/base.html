@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-background-dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Huck<span class="text-primary">berry</span>{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    
+    <!-- Emoji Favicon (Tree emoji) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌲</text></svg>">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4A373',      
+                        secondary: '#CCD5AE',
+                        background: { dark: '#0f1115' },
+                        surface: { dark: '#181b21' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Better focus styles */
+        :focus-visible {
+            outline: 2px solid #D4A373;
+            outline-offset: 2px;
+            border-radius: 0.25rem;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #181b21;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #2d3748;
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a5568;
+        }
+        
+        /* Loading animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        /* Card hover effects */
+        .hover-lift {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Button animations */
+        .btn-pulse:hover {
+            animation: pulse 0.5s ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Gradient text */
+        .text-gradient {
+            background: linear-gradient(135deg, #D4A373 0%, #CCD5AE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Simple Carousel Styles - Fixed version */
+        .carousel-slide {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .carousel-slide.active {
+            opacity: 1;
+            visibility: visible;
+            position: relative;
+        }
+        
+        /* Background images for each slide */
+        .slide-1 {
+            background-image: url('https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=2070&auto=format&fit=crop');
+        }
+        
+        .slide-2 {
+            background-image: url('https://images.unsplash.com/photo-1504851149312-7a075b496cc7?q=80&w=2065&auto=format&fit=crop');
+        }
+        
+        .slide-3 {
+            background-image: url('https://images.unsplash.com/photo-1533090161767-e6ffed986c88?q=80&w=2069&auto=format&fit=crop');
+        }
+        
+        /* Dark overlay for better text readability */
+        .carousel-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(15, 17, 21, 0.7), rgba(15, 17, 21, 0.9));
+            z-index: 1;
+        }
+        
+        /* Ensure content stays above overlay */
+        .carousel-slide > div {
+            position: relative;
+            z-index: 2;
+        }
+        
+        #main-carousel {
+            position: relative;
+            overflow: hidden;
+            min-height: 600px;
+        }
+        
+        .carousel-dot.active {
+            background-color: #D4A373 !important;
+            transform: scale(1.2);
+        }
+        
+        /* Toast notification styles */
+        .toast {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .toast.hiding {
+            animation: slideOut 0.3s ease-in;
+        }
+        
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col text-gray-200">
+
+    <nav class="bg-background-dark/95 backdrop-blur sticky top-0 z-50 border-b border-white/5">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center justify-between gap-4">
+                
+                <div class="flex items-center gap-8">
+                    <a href="/" class="text-2xl font-bold tracking-wider text-white hover:text-primary transition-colors">Huck<span class="text-primary">berry</span></a>
+                    
+                    {% set current_cat = current_category|default('')|lower %}
+                    <div class="hidden lg:flex lg:gap-x-6">
+                        <a href="/" class="text-sm font-semibold leading-6 text-white hover:text-primary transition-colors">Home</a>
+                        <a href="/category" class="text-sm font-semibold leading-6 transition-colors {{ 'text-primary' if not current_cat and request.url.path == '/category' else 'text-white hover:text-primary' }}">Shop</a>
+                        
+                        {% for cat in ['Hiking', 'Camping', 'Jackets', 'Tops', 'Bottoms', 'Accessories'] %}
+                        <a href="/category?category={{ cat }}" class="text-sm font-semibold leading-6 transition-colors {{ 'text-primary' if current_cat == cat|lower else 'text-white hover:text-primary' }}">{{ cat }}</a>
+                        {% endfor %}
+                        
+                        <!-- Admin Panel Link (only visible to authenticated admins) -->
+                        {% if request.cookies.get('admin_auth') %}
+                        <a href="/admin-panel" 
+                           class="text-sm font-semibold leading-6 text-primary hover:text-white transition-colors">
+                            Admin Panel
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="hidden md:flex flex-1 max-w-xs mx-4 relative group">
+                    <div class="relative w-full text-gray-400 focus-within:text-primary">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                            <span class="material-symbols-outlined text-[20px]">search</span>
+                        </div>
+                        <input id="nav-search-input" 
+                               name="q" 
+                               autocomplete="off"
+                               class="block w-full rounded-lg border-0 bg-white/5 py-2 pl-10 pr-3 text-gray-300 ring-1 ring-inset ring-white/10 placeholder:text-gray-500 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6 transition-all" 
+                               placeholder="Search products...">
+                    </div>
+                    
+                    <div id="search-dropdown" class="hidden absolute top-full left-0 w-full mt-1 bg-surface-dark border border-white/10 rounded-lg shadow-2xl overflow-hidden z-[60] fade-in">
+                        <ul id="search-results-list" class="divide-y divide-white/5 text-sm text-gray-300">
+                            </ul>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button class="md:hidden text-gray-400 hover:text-white p-2 rounded-lg hover:bg-white/5 transition-colors" aria-label="Search">
+                        <span class="material-symbols-outlined">search</span>
+                    </button>
+
+                    <!-- User Account Section -->
+                    <div class="relative flex items-center">
+                        {% if request.cookies.get('admin_auth') %}
+                            <!-- Admin is logged in -->
+                            <span class="hidden md:inline text-xs text-red-400 font-bold mr-2 uppercase tracking-wide px-2 py-1 bg-red-500/10 rounded-full">
+                                Admin
+                            </span>
+                            <a href="/admin-panel" class="text-gray-400 hover:text-white relative p-2 rounded-lg hover:bg-white/5 transition-colors flex items-center gap-1">
+                                <span class="material-symbols-outlined">admin_panel_settings</span>
+                                <span class="login-status-dot absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-background-dark"></span>
+                            </a>
+                            <form method="POST" action="/admin-panel/logout" class="inline">
+                                <button type="submit" class="text-xs text-red-400 hover:text-red-300 ml-2">(Logout)</button>
+                            </form>
+                        {% elif user_email %}
+                            <!-- User is logged in - use parsed user_email from backend -->
+                            {% set display_name = user_first_name if user_first_name else user_email.split('@')[0] %}
+                            
+                            <span class="hidden md:inline text-xs text-primary font-bold mr-2 uppercase tracking-wide px-2 py-1 bg-primary/10 rounded-full">
+                                {{ display_name[:8] }}{% if display_name|length > 8 %}...{% endif %}
+                            </span>
+                            <a href="/account" class="text-gray-400 hover:text-white relative p-2 rounded-lg hover:bg-white/5 transition-colors flex items-center gap-1">
+                                <span class="material-symbols-outlined">person</span>
+                                <span class="login-status-dot absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-green-500 ring-2 ring-background-dark"></span>
+                            </a>
+                            <form method="POST" action="/account/logout" class="inline">
+                                <button type="submit" class="text-xs text-red-400 hover:text-red-300 ml-2">(Logout)</button>
+                            </form>
+                        {% else %}
+                            <!-- No one is logged in -->
+                            <a href="/account" class="text-gray-400 hover:text-white relative p-2 rounded-lg hover:bg-white/5 transition-colors flex items-center gap-1">
+                                <span class="material-symbols-outlined">person</span>
+                            </a>
+                        {% endif %}
+                    </div>
+
+                    <!-- Shopping Cart -->
+                    <a href="/cart" class="group flex items-center gap-2 text-gray-400 hover:text-white relative p-2 rounded-lg hover:bg-white/5 transition-colors">
+                        <span class="material-symbols-outlined">shopping_bag</span>
+                        <span id="cart-count-badge" class="hidden absolute -top-2 -right-2 bg-primary text-background-dark text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] h-[18px] flex items-center justify-center">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CAROUSEL SECTION - Only show on home page -->
+    {% if request.url.path == '/' %}
+    <div id="main-carousel" class="relative overflow-hidden">
+        <!-- Slide 1 - Alpine Collection -->
+        <div class="carousel-slide active slide-1">
+            <div class="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
+                <div class="text-center">
+                    <p class="text-sm font-semibold tracking-widest text-primary uppercase mb-4">NEW SEASON ARRIVALS</p>
+                    <h1 class="text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
+                        THE ALPINE<br>COLLECTION
+                    </h1>
+                    <p class="mt-6 text-lg leading-8 text-gray-300 max-w-2xl mx-auto">
+                        Engineered for the extremes. Designed for the everyday.<br>Experience our most durable gear yet.
+                    </p>
+                    <div class="mt-10 flex items-center justify-center gap-x-6">
+                        <a href="/category" class="rounded-lg bg-primary px-8 py-4 text-sm font-semibold text-background-dark hover:bg-white hover:shadow-lg hover:shadow-primary/30 transition-all btn-pulse">
+                            SHOP COLLECTION
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 2 - Adventure Ready -->
+        <div class="carousel-slide slide-2">
+            <div class="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
+                <div class="text-center">
+                    <p class="text-sm font-semibold tracking-widest text-primary uppercase mb-4">ESSENTIAL GEAR</p>
+                    <h1 class="text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
+                        ADVENTURE<br>READY
+                    </h1>
+                    <p class="mt-6 text-lg leading-8 text-gray-300 max-w-2xl mx-auto">
+                        Premium equipment built to withstand the elements.<br>From mountain peaks to forest trails.
+                    </p>
+                    <div class="mt-10 flex items-center justify-center gap-x-6">
+                        <a href="/category" class="rounded-lg bg-primary px-8 py-4 text-sm font-semibold text-background-dark hover:bg-white hover:shadow-lg hover:shadow-primary/30 transition-all btn-pulse">
+                            SHOP COLLECTION
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 3 - Sustainable Design -->
+        <div class="carousel-slide slide-3">
+            <div class="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
+                <div class="text-center">
+                    <p class="text-sm font-semibold tracking-widest text-primary uppercase mb-4">ETHICAL PRODUCTION</p>
+                    <h1 class="text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
+                        SUSTAINABLE<br>DESIGN
+                    </h1>
+                    <p class="mt-6 text-lg leading-8 text-gray-300 max-w-2xl mx-auto">
+                        Crafted with recycled materials and built to last.<br>Better for you and the planet.
+                    </p>
+                    <div class="mt-10 flex items-center justify-center gap-x-6">
+                        <a href="/category" class="rounded-lg bg-primary px-8 py-4 text-sm font-semibold text-background-dark hover:bg-white hover:shadow-lg hover:shadow-primary/30 transition-all btn-pulse">
+                            SHOP COLLECTION
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Carousel Navigation -->
+        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-3 z-10">
+            <button class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all duration-300 active" 
+                    data-slide="0"
+                    aria-label="Go to slide 1">
+            </button>
+            <button class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all duration-300" 
+                    data-slide="1"
+                    aria-label="Go to slide 2">
+            </button>
+            <button class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-all duration-300" 
+                    data-slide="2"
+                    aria-label="Go to slide 3">
+            </button>
+        </div>
+        
+        <!-- Navigation Arrows -->
+        <button class="carousel-prev absolute left-4 top-1/2 transform -translate-y-1/2 text-white/70 hover:text-white bg-black/30 hover:bg-black/50 p-2 rounded-full transition-all z-10"
+                aria-label="Previous slide">
+            <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+        <button class="carousel-next absolute right-4 top-1/2 transform -translate-y-1/2 text-white/70 hover:text-white bg-black/30 hover:bg-black/50 p-2 rounded-full transition-all z-10"
+                aria-label="Next slide">
+            <span class="material-symbols-outlined">chevron_right</span>
+        </button>
+    </div>
+    {% endif %}
+
+    <main class="flex-1 fade-in">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-surface-dark border-t border-white/5 mt-auto">
+        <div class="mx-auto max-w-7xl px-6 py-12 lg:px-8">
+            <div class="md:flex md:items-center md:justify-between">
+                <div class="text-center md:text-left mb-8 md:mb-0">
+                    <a href="/" class="text-2xl font-bold tracking-wider text-white mb-4 inline-block">Huck<span class="text-primary">berry</span></a>
+                    <p class="text-gray-400 text-sm max-w-md">Premium outdoor gear for the modern adventurer. Built to last, designed to inspire.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-16">
+                    <div>
+                        <h3 class="text-sm font-semibold text-white mb-4">Shop</h3>
+                        <ul class="space-y-2">
+                            <li><a href="/category" class="text-sm text-gray-400 hover:text-primary transition-colors">All Products</a></li>
+                            <li><a href="/category?category=Hiking" class="text-sm text-gray-400 hover:text-primary transition-colors">Hiking Gear</a></li>
+                            <li><a href="/category?category=Camping" class="text-sm text-gray-400 hover:text-primary transition-colors">Camping Gear</a></li>
+                            <li><a href="/category?category=Jackets" class="text-sm text-gray-400 hover:text-primary transition-colors">Outerwear</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-sm font-semibold text-white mb-4">Account</h3>
+                        <ul class="space-y-2">
+                            <li><a href="/account" class="text-sm text-gray-400 hover:text-primary transition-colors">My Account</a></li>
+                            <li><a href="/cart" class="text-sm text-gray-400 hover:text-primary transition-colors">Shopping Cart</a></li>
+                            <li><a href="/checkout" class="text-sm text-gray-400 hover:text-primary transition-colors">Checkout</a></li>
+                            <li><a href="/account" class="text-sm text-gray-400 hover:text-primary transition-colors">Order History</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-sm font-semibold text-white mb-4">Support</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">Contact Us</a></li>
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">FAQs</a></li>
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">Shipping Info</a></li>
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">Returns & Exchanges</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-sm font-semibold text-white mb-4">Company</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">About Us</a></li>
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">Careers</a></li>
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">Sustainability</a></li>
+                            <li><a href="#" class="text-sm text-gray-400 hover:text-primary transition-colors">Press</a></li>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-gray-400 text-center md:text-left">&copy; 2025 Huckberry. All rights reserved. Designed for adventure.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-xs text-gray-400 hover:text-primary transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-xs text-gray-400 hover:text-primary transition-colors">Terms of Service</a>
+                    <a href="#" class="text-xs text-gray-400 hover:text-primary transition-colors">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+<script>
+// ==================== TOAST NOTIFICATIONS ====================
+function showToast(message, type = 'info') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    
+    const toastId = 'toast-' + Date.now();
+    
+    const typeConfigs = {
+        'success': {
+            bg: 'bg-green-500/20',
+            border: 'border-green-500/30',
+            text: 'text-green-400',
+            icon: 'check_circle'
+        },
+        'error': {
+            bg: 'bg-red-500/20',
+            border: 'border-red-500/30',
+            text: 'text-red-400',
+            icon: 'error'
+        },
+        'warning': {
+            bg: 'bg-yellow-500/20',
+            border: 'border-yellow-500/30',
+            text: 'text-yellow-400',
+            icon: 'warning'
+        },
+        'info': {
+            bg: 'bg-blue-500/20',
+            border: 'border-blue-500/30',
+            text: 'text-blue-400',
+            icon: 'info'
+        }
+    };
+    
+    const config = typeConfigs[type] || typeConfigs.info;
+    
+    const toast = document.createElement('div');
+    toast.id = toastId;
+    toast.className = `toast ${config.bg} ${config.border} border ${config.text} rounded-lg p-4 max-w-sm backdrop-blur-sm pointer-events-auto`;
+    toast.innerHTML = `
+        <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-lg">${config.icon}</span>
+            <div class="flex-1">
+                <p class="text-sm font-medium">${message}</p>
+            </div>
+            <button onclick="closeToast('${toastId}')" class="text-gray-400 hover:text-white">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+    `;
+    
+    container.appendChild(toast);
+    
+    // Auto-remove after 5 seconds
+    setTimeout(() => {
+        closeToast(toastId);
+    }, 5000);
+}
+
+function closeToast(toastId) {
+    const toast = document.getElementById(toastId);
+    if (toast) {
+        toast.classList.add('hiding');
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.parentNode.removeChild(toast);
+            }
+        }, 300);
+    }
+}
+
+// ==================== CART FUNCTIONS ====================
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const badge = document.getElementById('cart-count-badge');
+    
+    if (cart.length > 0) {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        badge.textContent = totalItems > 99 ? '99+' : totalItems;
+        badge.classList.remove('hidden');
+    } else {
+        badge.classList.add('hidden');
+    }
+}
+
+// ==================== SEARCH FUNCTIONALITY ====================
+let searchTimeout;
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('nav-search-input');
+    const searchDropdown = document.getElementById('search-dropdown');
+    const searchResults = document.getElementById('search-results-list');
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', function(e) {
+            clearTimeout(searchTimeout);
+            const query = e.target.value.trim();
+            
+            if (query.length < 2) {
+                searchDropdown.classList.add('hidden');
+                return;
+            }
+            
+            searchTimeout = setTimeout(async () => {
+                try {
+                    const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+                    if (response.ok) {
+                        const results = await response.json();
+                        displaySearchResults(results);
+                    }
+                } catch (error) {
+                    console.error('Search error:', error);
+                }
+            }, 300);
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) {
+                searchDropdown.classList.add('hidden');
+            }
+        });
+        
+        // Close on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                searchDropdown.classList.add('hidden');
+            }
+        });
+    }
+    
+    // Initialize cart count
+    updateCartCount();
+    
+    // Initialize carousel if on home page
+    if (document.getElementById('main-carousel')) {
+        initCarousel();
+    }
+});
+
+function displaySearchResults(results) {
+    const searchDropdown = document.getElementById('search-dropdown');
+    const searchResults = document.getElementById('search-results-list');
+    
+    if (results.length === 0) {
+        searchResults.innerHTML = `
+            <li class="p-4 text-center text-gray-500">
+                No products found
+            </li>
+        `;
+    } else {
+        searchResults.innerHTML = results.map(product => `
+            <li>
+                <a href="/product/${product.id}" class="flex items-center justify-between p-3 hover:bg-white/5 transition-colors">
+                    <p class="text-sm font-medium text-white truncate">${product.name}</p>
+                    <p class="text-sm text-primary font-bold ml-4">$${product.price}</p>
+                </a>
+            </li>
+        `).join('');
+    }
+    
+    searchDropdown.classList.remove('hidden');
+}
+
+// ==================== CAROUSEL FUNCTIONALITY ====================
+function initCarousel() {
+    const slides = document.querySelectorAll('.carousel-slide');
+    const dots = document.querySelectorAll('.carousel-dot');
+    const prevBtn = document.querySelector('.carousel-prev');
+    const nextBtn = document.querySelector('.carousel-next');
+    
+    let currentSlide = 0;
+    
+    function showSlide(n) {
+        // Hide all slides
+        slides.forEach(slide => {
+            slide.classList.remove('active');
+        });
+        
+        // Remove active from all dots
+        dots.forEach(dot => {
+            dot.classList.remove('active');
+        });
+        
+        // Show selected slide
+        currentSlide = (n + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+        dots[currentSlide].classList.add('active');
+    }
+    
+    // Dot click events
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            showSlide(index);
+        });
+    });
+    
+    // Previous button
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            showSlide(currentSlide - 1);
+        });
+    }
+    
+    // Next button
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            showSlide(currentSlide + 1);
+        });
+    }
+    
+    // Auto-advance slides (every 5 seconds)
+    setInterval(() => {
+        showSlide(currentSlide + 1);
+    }, 5000);
+}
+
+// ==================== KEYBOARD SHORTCUTS ====================
+document.addEventListener('keydown', function(e) {
+    // Ctrl/Cmd + K to focus search
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        const searchInput = document.getElementById('nav-search-input');
+        if (searchInput) {
+            searchInput.focus();
+        }
+    }
+    
+    // Escape to close search dropdown
+    if (e.key === 'Escape') {
+        const searchDropdown = document.getElementById('search-dropdown');
+        if (searchDropdown && !searchDropdown.classList.contains('hidden')) {
+            searchDropdown.classList.add('hidden');
+        }
+    }
+    
+    // Ctrl/Cmd + / to go to admin panel
+    if ((e.ctrlKey || e.metaKey) && e.key === '/') {
+        e.preventDefault();
+        const adminAuth = getCookie('admin_auth');
+        if (adminAuth) {
+            window.location.href = '/admin-panel';
+        } else {
+            window.location.href = '/admin-panel?admin_login=true';
+        }
+    }
+});
+
+// Helper function to get cookies
+function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+    return null;
+}
+
+// ==================== SMOOTH SCROLLING FOR ANCHOR LINKS ====================
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+            targetElement.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+</script>
+</body>
+</html>

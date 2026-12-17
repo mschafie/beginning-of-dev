@@ -1,0 +1,1077 @@
+{
+  "prod_5f0c3b86": {
+    "id": "prod_5f0c3b86",
+    "name": "Dryden Nylon Backpack",
+    "price": 19.99,
+    "description": "A durable, streamlined backpack with multiple zip compartments and easy-access pockets",
+    "stock": 40,
+    "categories": [
+      "Bags",
+      "Accessories",
+      "Camping"
+    ],
+    "main_image": "68092586_Dryden Nylon Backpack.avif",
+    "additional_images": [
+      "98a6b803_Dryden Nylon Backpack1.avif",
+      "aaa6797b_Dryden Nylon Backpack 3.avif",
+      "5b211997_Dryden Nylon Backpack 2.avif"
+    ],
+    "featured": false,
+    "available_sizes": [
+      "One Size"
+    ],
+    "available_colors": [
+      "Blue",
+      "Black",
+      "Brown",
+      "Slate Gray"
+    ],
+    "variants": [
+      {
+        "size": "One Size",
+        "color": "Blue",
+        "stock": 10,
+        "sku": "27163387"
+      },
+      {
+        "size": "One Size",
+        "color": "Black",
+        "stock": 10,
+        "sku": "14582057"
+      },
+      {
+        "size": "One Size",
+        "color": "Brown",
+        "stock": 10,
+        "sku": "d5cb06ee"
+      },
+      {
+        "size": "One Size",
+        "color": "Slate Gray",
+        "stock": 10,
+        "sku": "25734d0a"
+      }
+    ],
+    "created_at": "2025-12-23T04:22:17.369911"
+  },
+  "prod_a0fc448c": {
+    "id": "prod_a0fc448c",
+    "name": "Hard Shell Gear Case",
+    "price": 299.99,
+    "description": "Protective hard case for organizing and transporting long gear",
+    "stock": 20,
+    "categories": [
+      "Camping",
+      "Hiking",
+      "Gear"
+    ],
+    "main_image": "4a4cd6f6_Honcho 80 with Dividers2.avif",
+    "additional_images": [
+      "c59e0c60_Honcho 80 with Dividers1.avif",
+      "e29755bc_Honcho 80 with Dividers.avif",
+      "a603e102_Honcho 80 with Dividers3.avif"
+    ],
+    "featured": false,
+    "available_sizes": [
+      "One Size"
+    ],
+    "available_colors": [
+      "Forest Green",
+      "Brown",
+      "Gray"
+    ],
+    "variants": [
+      {
+        "size": "One Size",
+        "color": "Forest Green",
+        "stock": 5,
+        "sku": "ffdc2836"
+      },
+      {
+        "size": "One Size",
+        "color": "Brown",
+        "stock": 5,
+        "sku": "14f346bb"
+      },
+      {
+        "size": "One Size",
+        "color": "Gray",
+        "stock": 10,
+        "sku": "a6eb04b5"
+      }
+    ],
+    "created_at": "2025-12-23T04:32:48.454773",
+    "updated_at": "2025-12-23T04:36:11.048804"
+  },
+  "prod_d2b8f35b": {
+    "id": "prod_d2b8f35b",
+    "name": "Waxed Canvas Field Jacket",
+    "price": 199.99,
+    "description": "A workwear-inspired button-up jacket with a rugged finish, structured collar, and practical pockets—great for layering in cooler weather.",
+    "stock": 50,
+    "categories": [
+      "Jackets",
+      "Tops",
+      "Camping"
+    ],
+    "main_image": "e43984b2_jacket_3.avif",
+    "additional_images": [
+      "239a42f4_jacket_main.avif",
+      "6da41440_jacket_2.avif",
+      "f5effcfb_jacket_1.avif"
+    ],
+    "featured": true,
+    "available_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "available_colors": [
+      "Brown",
+      "Black",
+      "Gray"
+    ],
+    "variants": [
+      {
+        "size": "S",
+        "color": "Brown",
+        "stock": 20,
+        "sku": "830992df"
+      },
+      {
+        "size": "S",
+        "color": "Black",
+        "stock": 5,
+        "sku": "eb3247bd"
+      },
+      {
+        "size": "S",
+        "color": "Gray",
+        "stock": 0,
+        "sku": "877c7e64"
+      },
+      {
+        "size": "M",
+        "color": "Brown",
+        "stock": 0,
+        "sku": "0890a7cc"
+      },
+      {
+        "size": "M",
+        "color": "Black",
+        "stock": 5,
+        "sku": "ef909a91"
+      },
+      {
+        "size": "M",
+        "color": "Gray",
+        "stock": 0,
+        "sku": "7e852ffe"
+      },
+      {
+        "size": "L",
+        "color": "Brown",
+        "stock": 5,
+        "sku": "33227c26"
+      },
+      {
+        "size": "L",
+        "color": "Black",
+        "stock": 0,
+        "sku": "81fdfdf1"
+      },
+      {
+        "size": "L",
+        "color": "Gray",
+        "stock": 5,
+        "sku": "68ff7de5"
+      },
+      {
+        "size": "XL",
+        "color": "Brown",
+        "stock": 0,
+        "sku": "fe4818f3"
+      },
+      {
+        "size": "XL",
+        "color": "Black",
+        "stock": 5,
+        "sku": "a168774d"
+      },
+      {
+        "size": "XL",
+        "color": "Gray",
+        "stock": 5,
+        "sku": "1cfd6e09"
+      }
+    ],
+    "created_at": "2025-12-23T04:35:46.229021",
+    "updated_at": "2025-12-23T04:36:25.496583"
+  },
+  "prod_92e7de0e": {
+    "id": "prod_92e7de0e",
+    "name": "Low Beach Folding Chair",
+    "price": 19.99,
+    "description": "Low-profile folding chair with a sturdy metal frame and relaxed seat perfect for beach days, camping, and outdoor lounging",
+    "stock": 19,
+    "categories": [
+      "hiking",
+      "Camping",
+      "Accessories"
+    ],
+    "main_image": "cae4a467_Low Beach Chair.avif",
+    "additional_images": [
+      "4882143d_Low Beach Chair2.avif",
+      "d2787718_Low Beach Chair1.avif",
+      "e7d9168a_Low Beach Chair3.avif"
+    ],
+    "featured": false,
+    "available_sizes": [
+      "One Size"
+    ],
+    "available_colors": [
+      "Brown",
+      "Red"
+    ],
+    "variants": [
+      {
+        "size": "One Size",
+        "color": "Brown",
+        "stock": 15,
+        "sku": "f52c544a"
+      },
+      {
+        "size": "One Size",
+        "color": "Red",
+        "stock": 5,
+        "sku": "f93f6b9e"
+      }
+    ],
+    "created_at": "2025-12-23T04:38:35.861727"
+  },
+  "prod_87839153": {
+    "id": "prod_87839153",
+    "name": "Camo Snap Pullover Jacket",
+    "price": 139.99,
+    "description": "Quilted camo pullover with a snap placket and chest pocket an easy throw-on layer for casual outdoor style",
+    "stock": 60,
+    "categories": [
+      "Sweaters",
+      "Tops",
+      "Jackets"
+    ],
+    "main_image": "90e62ce0_polo_jack1.avif",
+    "additional_images": [
+      "55e4b089_polo_jack.avif",
+      "771ede90_polo_jack2.avif",
+      "49b47a98_polo_jack3.avif"
+    ],
+    "featured": true,
+    "available_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "available_colors": [
+      "Forest Green",
+      "Gray",
+      "Brown"
+    ],
+    "variants": [
+      {
+        "size": "S",
+        "color": "Forest Green",
+        "stock": 15,
+        "sku": "e00d67b0"
+      },
+      {
+        "size": "S",
+        "color": "Gray",
+        "stock": 5,
+        "sku": "7a387a61"
+      },
+      {
+        "size": "S",
+        "color": "Brown",
+        "stock": 0,
+        "sku": "04d68bb9"
+      },
+      {
+        "size": "M",
+        "color": "Forest Green",
+        "stock": 10,
+        "sku": "5ca2595b"
+      },
+      {
+        "size": "M",
+        "color": "Gray",
+        "stock": 0,
+        "sku": "ee73850e"
+      },
+      {
+        "size": "M",
+        "color": "Brown",
+        "stock": 10,
+        "sku": "501377d5"
+      },
+      {
+        "size": "L",
+        "color": "Forest Green",
+        "stock": 0,
+        "sku": "b1cb2240"
+      },
+      {
+        "size": "L",
+        "color": "Gray",
+        "stock": 5,
+        "sku": "849776bc"
+      },
+      {
+        "size": "L",
+        "color": "Brown",
+        "stock": 5,
+        "sku": "951c2e28"
+      },
+      {
+        "size": "XL",
+        "color": "Forest Green",
+        "stock": 5,
+        "sku": "98c6f076"
+      },
+      {
+        "size": "XL",
+        "color": "Gray",
+        "stock": 0,
+        "sku": "4bd99c30"
+      },
+      {
+        "size": "XL",
+        "color": "Brown",
+        "stock": 5,
+        "sku": "de6553dc"
+      }
+    ],
+    "created_at": "2025-12-23T04:41:41.068919"
+  },
+  "prod_e4a8e7b1": {
+    "id": "prod_e4a8e7b1",
+    "name": "Racer Classic Sunglasses",
+    "price": 99.99,
+    "description": "Timeless sunglasses with a clean, squared silhouette and tinted lenses—an everyday pair that works with any outfit.",
+    "stock": 30,
+    "categories": [
+      "Sunglasses",
+      "Accessories"
+    ],
+    "main_image": "c0807b51_racersunglass_1.avif",
+    "additional_images": [
+      "8b5c5e4b_racersunglass.avif",
+      "cbbd3d43_racersunglass_2.avif",
+      "d8b4681f_racersunglass_3.avif"
+    ],
+    "featured": true,
+    "available_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "available_colors": [
+      "Brown",
+      "Slate Gray"
+    ],
+    "variants": [
+      {
+        "size": "S",
+        "color": "Brown",
+        "stock": 5,
+        "sku": "2ba603a9"
+      },
+      {
+        "size": "S",
+        "color": "Slate Gray",
+        "stock": 5,
+        "sku": "9f374487"
+      },
+      {
+        "size": "M",
+        "color": "Brown",
+        "stock": 5,
+        "sku": "be63cfb4"
+      },
+      {
+        "size": "M",
+        "color": "Slate Gray",
+        "stock": 10,
+        "sku": "2591606a"
+      },
+      {
+        "size": "L",
+        "color": "Brown",
+        "stock": 5,
+        "sku": "62424355"
+      },
+      {
+        "size": "L",
+        "color": "Slate Gray",
+        "stock": 0,
+        "sku": "6c4ab3ee"
+      },
+      {
+        "size": "XL",
+        "color": "Brown",
+        "stock": 0,
+        "sku": "1ec900a2"
+      },
+      {
+        "size": "XL",
+        "color": "Slate Gray",
+        "stock": 0,
+        "sku": "1d02bb34"
+      }
+    ],
+    "created_at": "2025-12-23T04:44:36.531181"
+  },
+  "prod_e6230d71": {
+    "id": "prod_e6230d71",
+    "name": "Rugged Trail Hiking Boots",
+    "price": 299.99,
+    "description": "Supportive hiking boots with a high-ankle profile, sturdy lacing, and a chunky treaded sole for confident grip on trails and uneven ground",
+    "stock": 18,
+    "categories": [
+      "Boots",
+      "Hiking",
+      "Camping"
+    ],
+    "main_image": "4775fd6a_hikingboot2.avif",
+    "additional_images": [
+      "23ce17a4_hikingboot1.avif",
+      "bc7d256a_hikingboot3.avif",
+      "e0149d5a_hikingboot8.avif"
+    ],
+    "featured": true,
+    "available_sizes": [
+      "28",
+      "30",
+      "32",
+      "34"
+    ],
+    "available_colors": [
+      "Brown",
+      "Slate Gray"
+    ],
+    "variants": [
+      {
+        "size": "28",
+        "color": "Brown",
+        "stock": 5,
+        "sku": "e8bf0660"
+      },
+      {
+        "size": "28",
+        "color": "Slate",
+        "stock": 5,
+        "sku": "a29ae434"
+      },
+      {
+        "size": "30",
+        "color": "Brown",
+        "stock": 4,
+        "sku": "478e370e"
+      },
+      {
+        "size": "30",
+        "color": "Slate",
+        "stock": 0,
+        "sku": "48be524f"
+      },
+      {
+        "size": "32",
+        "color": "Brown",
+        "stock": 0,
+        "sku": "c5ec473b"
+      },
+      {
+        "size": "32",
+        "color": "Slate",
+        "stock": 5,
+        "sku": "a12d18ea"
+      },
+      {
+        "size": "34",
+        "color": "Brown",
+        "stock": 0,
+        "sku": "228e4c56"
+      },
+      {
+        "size": "34",
+        "color": "Slate",
+        "stock": 0,
+        "sku": "de1a8ca7"
+      }
+    ],
+    "created_at": "2025-12-23T04:49:55.464892",
+    "updated_at": "2025-12-23T04:51:00.090602"
+  },
+  "prod_0e4da7ba": {
+    "id": "prod_0e4da7ba",
+    "name": "Suede Hiker Boots",
+    "price": 399.99,
+    "description": "Classic suede hiking-style boots with metal lace hardware, a padded collar, and a lugged outsole, built for comfort and a rugged look",
+    "stock": 40,
+    "categories": [
+      "Boots",
+      "Hiking",
+      "Camping"
+    ],
+    "main_image": "219deaa4_hikingboot4.avif",
+    "additional_images": [
+      "eda7a33a_hikingboot5.avif",
+      "ce72383e_hikingboot7.avif",
+      "00706860_hikingboot6.avif"
+    ],
+    "featured": false,
+    "available_sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "available_colors": [
+      "Black",
+      "Brown",
+      "Gray"
+    ],
+    "variants": [
+      {
+        "size": "30",
+        "color": "Black",
+        "stock": 5,
+        "sku": "0b0c1044"
+      },
+      {
+        "size": "30",
+        "color": "Brown",
+        "stock": 4,
+        "sku": "b6468f0c"
+      },
+      {
+        "size": "30",
+        "color": "Gray",
+        "stock": 5,
+        "sku": "7bc3e9e2"
+      },
+      {
+        "size": "32",
+        "color": "Black",
+        "stock": 0,
+        "sku": "42734e6d"
+      },
+      {
+        "size": "32",
+        "color": "Brown",
+        "stock": 0,
+        "sku": "a8e14bb5"
+      },
+      {
+        "size": "32",
+        "color": "Gray",
+        "stock": 10,
+        "sku": "1542ee22"
+      },
+      {
+        "size": "34",
+        "color": "Black",
+        "stock": 5,
+        "sku": "7ada17df"
+      },
+      {
+        "size": "34",
+        "color": "Brown",
+        "stock": 5,
+        "sku": "2df2cd84"
+      },
+      {
+        "size": "34",
+        "color": "Gray",
+        "stock": 0,
+        "sku": "cdf1cf29"
+      },
+      {
+        "size": "36",
+        "color": "Black",
+        "stock": 0,
+        "sku": "a8b1e7fd"
+      },
+      {
+        "size": "36",
+        "color": "Brown",
+        "stock": 5,
+        "sku": "db3231a5"
+      },
+      {
+        "size": "36",
+        "color": "Gray",
+        "stock": 0,
+        "sku": "08b16488"
+      }
+    ],
+    "created_at": "2025-12-23T04:54:13.601449"
+  },
+  "prod_eb24c66d": {
+    "id": "prod_eb24c66d",
+    "name": "Dark Wash Stretch Denim Jeans",
+    "price": 89.99,
+    "description": "Classic five-pocket jeans in a dark wash with a comfortable stretch feel clean enough to dress up, easy enough for daily wear",
+    "stock": 48,
+    "categories": [
+      "Jeans",
+      "Bottoms",
+      "Camping"
+    ],
+    "main_image": "af332871_stretchdenim_2.avif",
+    "additional_images": [
+      "68a65491_stretchdenim.avif",
+      "b862eaf7_stretchdenim_1.avif",
+      "95a5ce6c_stretchdenim_3.avif"
+    ],
+    "featured": false,
+    "available_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "available_colors": [
+      "Black",
+      "Navy Blue",
+      "Blue",
+      "Brown"
+    ],
+    "variants": [
+      {
+        "size": "S",
+        "color": "Black",
+        "stock": 5,
+        "sku": "4843a494"
+      },
+      {
+        "size": "S",
+        "color": "Navy Blue",
+        "stock": 0,
+        "sku": "23ecaecf"
+      },
+      {
+        "size": "S",
+        "color": "Blue",
+        "stock": 5,
+        "sku": "9cff5407"
+      },
+      {
+        "size": "S",
+        "color": "Brown",
+        "stock": 10,
+        "sku": "e414933d"
+      },
+      {
+        "size": "M",
+        "color": "Black",
+        "stock": 0,
+        "sku": "92f343be"
+      },
+      {
+        "size": "M",
+        "color": "Navy Blue",
+        "stock": 10,
+        "sku": "661abbd1"
+      },
+      {
+        "size": "M",
+        "color": "Blue",
+        "stock": 0,
+        "sku": "43d0b46e"
+      },
+      {
+        "size": "M",
+        "color": "Brown",
+        "stock": 0,
+        "sku": "60f397d9"
+      },
+      {
+        "size": "L",
+        "color": "Black",
+        "stock": 0,
+        "sku": "a5b8ef43"
+      },
+      {
+        "size": "L",
+        "color": "Navy Blue",
+        "stock": 0,
+        "sku": "9ef24bee"
+      },
+      {
+        "size": "L",
+        "color": "Blue",
+        "stock": 5,
+        "sku": "c87a1cda"
+      },
+      {
+        "size": "L",
+        "color": "Brown",
+        "stock": 5,
+        "sku": "79162701"
+      },
+      {
+        "size": "XL",
+        "color": "Black",
+        "stock": 5,
+        "sku": "16eb246d"
+      },
+      {
+        "size": "XL",
+        "color": "Navy Blue",
+        "stock": 0,
+        "sku": "9731baeb"
+      },
+      {
+        "size": "XL",
+        "color": "Blue",
+        "stock": 5,
+        "sku": "f493f38e"
+      },
+      {
+        "size": "XL",
+        "color": "Brown",
+        "stock": 0,
+        "sku": "2cb999a3"
+      }
+    ],
+    "created_at": "2025-12-23T04:58:14.075936"
+  },
+  "prod_67de8e94": {
+    "id": "prod_67de8e94",
+    "name": "Corduroy Work Shirt",
+    "price": 89.99,
+    "description": "A rugged corduroy overshirt with button-front styling and dual flap chest pockets",
+    "stock": 40,
+    "categories": [
+      "Shirts",
+      "Tops"
+    ],
+    "main_image": "f792e5fc_workshirt1.avif",
+    "additional_images": [
+      "a5434541_workshirt.avif",
+      "7bbb1054_workshirt2.avif",
+      "ab2a52b1_workshirt3.avif"
+    ],
+    "featured": true,
+    "available_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "available_colors": [
+      "Brown",
+      "Red",
+      "Gray"
+    ],
+    "variants": [
+      {
+        "size": "S",
+        "color": "Brown",
+        "stock": 20,
+        "sku": "f950d8f2"
+      },
+      {
+        "size": "S",
+        "color": "Red",
+        "stock": 0,
+        "sku": "7a8b3b9c"
+      },
+      {
+        "size": "S",
+        "color": "Gray",
+        "stock": 5,
+        "sku": "a91960cf"
+      },
+      {
+        "size": "M",
+        "color": "Brown",
+        "stock": 0,
+        "sku": "e93f1398"
+      },
+      {
+        "size": "M",
+        "color": "Red",
+        "stock": 10,
+        "sku": "f01d7678"
+      },
+      {
+        "size": "M",
+        "color": "Gray",
+        "stock": 0,
+        "sku": "15479666"
+      },
+      {
+        "size": "L",
+        "color": "Brown",
+        "stock": 0,
+        "sku": "7d2901e2"
+      },
+      {
+        "size": "L",
+        "color": "Red",
+        "stock": 5,
+        "sku": "9417eae4"
+      },
+      {
+        "size": "L",
+        "color": "Gray",
+        "stock": 0,
+        "sku": "7d45e6bd"
+      },
+      {
+        "size": "XL",
+        "color": "Brown",
+        "stock": 0,
+        "sku": "ad8e4318"
+      },
+      {
+        "size": "XL",
+        "color": "Red",
+        "stock": 0,
+        "sku": "12dbd062"
+      },
+      {
+        "size": "XL",
+        "color": "Gray",
+        "stock": 0,
+        "sku": "c0b8e0d3"
+      }
+    ],
+    "created_at": "2025-12-23T05:01:20.271716"
+  },
+  "prod_e853abd9": {
+    "id": "prod_e853abd9",
+    "name": "Vintage Crewneck T-Shirt",
+    "price": 79.99,
+    "description": "A timeless, wear-anywhere tee with a soft vintage feel and a clean fit",
+    "stock": 30,
+    "categories": [
+      "T-Shirt",
+      "Tops"
+    ],
+    "main_image": "5557d15e_vintagetshirt1.avif",
+    "additional_images": [
+      "e4b95806_vintagetshirt.avif",
+      "ceb05014_vintagetshirt2.avif",
+      "a84f6df4_vintagetshirt3.avif"
+    ],
+    "featured": true,
+    "available_sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "available_colors": [
+      "Black",
+      "Navy Blue",
+      "Blue"
+    ],
+    "variants": [
+      {
+        "size": "S",
+        "color": "Black",
+        "stock": 5,
+        "sku": "4f3f25fa"
+      },
+      {
+        "size": "S",
+        "color": "Navy Blue",
+        "stock": 0,
+        "sku": "acf65ba9"
+      },
+      {
+        "size": "S",
+        "color": "Blue",
+        "stock": 5,
+        "sku": "517198bd"
+      },
+      {
+        "size": "M",
+        "color": "Black",
+        "stock": 0,
+        "sku": "5b9dc6a4"
+      },
+      {
+        "size": "M",
+        "color": "Navy Blue",
+        "stock": 5,
+        "sku": "d7e0a051"
+      },
+      {
+        "size": "M",
+        "color": "Blue",
+        "stock": 0,
+        "sku": "fdd1cc6e"
+      },
+      {
+        "size": "L",
+        "color": "Black",
+        "stock": 5,
+        "sku": "fc90cb1e"
+      },
+      {
+        "size": "L",
+        "color": "Navy Blue",
+        "stock": 0,
+        "sku": "2b5d3c8a"
+      },
+      {
+        "size": "L",
+        "color": "Blue",
+        "stock": 5,
+        "sku": "939cb4a4"
+      },
+      {
+        "size": "XL",
+        "color": "Black",
+        "stock": 0,
+        "sku": "1795c12c"
+      },
+      {
+        "size": "XL",
+        "color": "Navy Blue",
+        "stock": 5,
+        "sku": "397e50b2"
+      },
+      {
+        "size": "XL",
+        "color": "Blue",
+        "stock": 0,
+        "sku": "2425283d"
+      }
+    ],
+    "created_at": "2025-12-23T05:04:14.250405",
+    "updated_at": "2025-12-23T05:04:35.549834"
+  },
+  "prod_5f0425bc": {
+    "id": "prod_5f0425bc",
+    "name": "Carry-On Travel Backpack",
+    "price": 149.99,
+    "description": "A sleek travel backpack with multiple zip compartments and a spacious main section",
+    "stock": 20,
+    "categories": [
+      "Bags",
+      "Backpacks",
+      "Camping"
+    ],
+    "main_image": "35adfd15_travel_bag2.avif",
+    "additional_images": [
+      "b3f1c11d_travvel_bag.avif",
+      "c6d1886b_travel_bag1.avif",
+      "663eeced_travel_bag3.avif"
+    ],
+    "featured": true,
+    "available_sizes": [
+      "One Size"
+    ],
+    "available_colors": [
+      "Black",
+      "Brown",
+      "White"
+    ],
+    "variants": [
+      {
+        "size": "One Size",
+        "color": "Black",
+        "stock": 10,
+        "sku": "15238206"
+      },
+      {
+        "size": "One Size",
+        "color": "Brown",
+        "stock": 5,
+        "sku": "2df5be33"
+      },
+      {
+        "size": "One Size",
+        "color": "White",
+        "stock": 5,
+        "sku": "515637c8"
+      }
+    ],
+    "created_at": "2025-12-23T05:07:02.685248"
+  },
+  "prod_8748b1c2": {
+    "id": "prod_8748b1c2",
+    "name": "Stitched Field Cap",
+    "price": 14.99,
+    "description": "Minimal everyday cap with a structured look and adjustable back strap",
+    "stock": 20,
+    "categories": [
+      "Caps",
+      "Hiking",
+      "Camping"
+    ],
+    "main_image": "041ad184_stiched_hat1.avif",
+    "additional_images": [
+      "230e670b_stitched_hat.avif",
+      "c5ce20c4_stitched_hat3.avif",
+      "a1f79f37_stitched_hat2.avif"
+    ],
+    "featured": true,
+    "available_sizes": [
+      "One Size"
+    ],
+    "available_colors": [
+      "Black",
+      "Forest Green"
+    ],
+    "variants": [
+      {
+        "size": "One Size",
+        "color": "Black",
+        "stock": 9,
+        "sku": "029f343f"
+      },
+      {
+        "size": "One Size",
+        "color": "Forest Green",
+        "stock": 10,
+        "sku": "670ad81b"
+      }
+    ],
+    "created_at": "2025-12-23T05:16:27.698419"
+  },
+  "prod_ac7c9c9b": {
+    "id": "prod_ac7c9c9b",
+    "name": "Speedtimer Chronograph Watch",
+    "price": 499.99,
+    "description": "Sporty chronograph watch featuring a tachymeter bezel, multi-dial layout, and stainless steel bracelet,harp, durable, and built for everyday wear",
+    "stock": 50,
+    "categories": [
+      "Watches",
+      "Accessories"
+    ],
+    "main_image": "bca34934_speetimer.avif",
+    "additional_images": [
+      "a6127151_speedtimer3.avif",
+      "31f4d221_speedtimer2.avif",
+      "42a63a51_speettimer1.avif"
+    ],
+    "featured": false,
+    "available_sizes": [
+      "One Size"
+    ],
+    "available_colors": [
+      "Slate Grey"
+    ],
+    "variants": [],
+    "created_at": "2025-12-28T20:05:57.606939"
+  }
+}

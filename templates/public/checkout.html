@@ -1,0 +1,401 @@
+{% extends "public/base.html" %}
+{% block title %}Checkout | Huckberry{% endblock %}
+
+{% block content %}
+<div class="relative min-h-screen bg-background-dark">
+    
+    <!-- Loading Overlay -->
+    <div id="payment-overlay" class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm flex items-center justify-center">
+        <div class="bg-surface-dark p-8 rounded-xl border border-white/10 text-center max-w-sm w-full shadow-2xl">
+            <div id="spinner" class="mx-auto h-12 w-12 border-4 border-white/10 border-t-primary rounded-full animate-spin mb-4"></div>
+            <h3 id="payment-status" class="text-lg font-bold text-white">Redirecting to secure payment...</h3>
+            <p class="text-sm text-gray-400 mt-2">Please wait while we connect you to Stripe.</p>
+        </div>
+    </div>
+
+    <div class="h-full lg:grid lg:grid-cols-2 lg:overflow-hidden">
+        
+        <!-- Order Summary (Right Side) -->
+        <div class="px-4 py-12 sm:px-6 lg:px-8 lg:order-last bg-surface-dark border-l border-white/10 lg:h-full lg:overflow-y-auto">
+            <h2 class="text-lg font-medium text-white mb-6">Order Summary</h2>
+            
+            <ul id="checkout-items" class="divide-y divide-white/10 mb-8">
+                <!-- Items will be loaded by JavaScript -->
+            </ul>
+
+            <!-- Totals -->
+            <dl class="space-y-4 border-t border-white/10 pt-6 text-sm">
+                <div class="flex justify-between text-gray-400">
+                    <dt>Subtotal</dt>
+                    <dd id="summary-subtotal" class="text-white font-medium">$0.00</dd>
+                </div>
+                <div class="flex justify-between text-gray-400">
+                    <dt>Shipping</dt>
+                    <dd class="text-white font-medium">$10.00</dd>
+                </div>
+                <div class="flex justify-between text-gray-400">
+                    <dt>Tax</dt>
+                    <dd class="text-white font-medium">Calculated at checkout</dd>
+                </div>
+                <div class="flex items-center justify-between border-t border-white/10 pt-4">
+                    <dt class="text-base font-bold text-white">Order Total</dt>
+                    <dd id="summary-total" class="text-2xl font-bold text-primary">$0.00</dd>
+                </div>
+            </dl>
+
+            <!-- Stripe Badge -->
+            <div class="mt-8 flex items-center justify-center gap-2 text-gray-500 text-sm">
+                <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h2v-2h-2v2zm0-4h2V7h-2v6z"/>
+                </svg>
+                <span>Secure payment powered by Stripe</span>
+            </div>
+        </div>
+
+        <!-- Checkout Form (Left Side) -->
+        <div class="px-4 py-12 sm:px-6 lg:px-8 lg:h-full lg:overflow-y-auto">
+            <div class="mx-auto max-w-lg lg:mx-0">
+                <h1 class="text-3xl font-bold tracking-tight text-white mb-4">Checkout</h1>
+                
+                <!-- Logged in user info -->
+                {% if user_email %}
+                <div class="mb-8 p-4 bg-green-500/10 border border-green-500/30 rounded-lg">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-green-500">check_circle</span>
+                        <div>
+                            <p class="text-green-400 font-medium">Logged in as {{ user_first_name or user_email }}</p>
+                            <p class="text-gray-400 text-sm">{{ user_email }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Stripe Info Card -->
+                <div class="mb-10 p-6 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border border-indigo-500/20 rounded-xl">
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0">
+                            <svg class="h-10 w-10 text-indigo-400" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="28" height="28" rx="6" fill="currentColor" fill-opacity="0.2"/>
+                                <path d="M13.3 11.2c0-.7.6-1 1.5-1 1.3 0 3 .4 4.3 1.1V7.8c-1.4-.6-2.9-.8-4.3-.8-3.5 0-5.9 1.8-5.9 4.9 0 4.8 6.6 4 6.6 6.1 0 .8-.7 1.1-1.7 1.1-1.5 0-3.4-.6-4.9-1.4v3.6c1.7.7 3.3 1 4.9 1 3.6 0 6.1-1.8 6.1-4.9-.1-5.2-6.6-4.3-6.6-6.2z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-semibold mb-1">Secure Stripe Checkout</h3>
+                            <p class="text-gray-400 text-sm">You'll be redirected to Stripe's secure payment page to complete your purchase.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- What happens next -->
+                <div class="space-y-6 mb-10">
+                    <h2 class="text-lg font-medium text-white flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">verified</span>
+                        What happens next?
+                    </h2>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-primary/20 text-primary text-sm font-bold">1</span>
+                            <span>Click "Proceed to Payment" to go to Stripe's secure checkout</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-primary/20 text-primary text-sm font-bold">2</span>
+                            <span>Enter your shipping address and payment details on Stripe</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="flex-shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-primary/20 text-primary text-sm font-bold">3</span>
+                            <span>Complete payment and receive your order confirmation email</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Test Mode Notice -->
+                <div class="mb-8 p-4 bg-yellow-500/10 border border-yellow-500/30 rounded-lg">
+                    <div class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-yellow-500 flex-shrink-0">info</span>
+                        <div>
+                            <p class="text-yellow-400 font-medium text-sm">Test Mode Active</p>
+                            <p class="text-gray-400 text-xs mt-1">Use test card: <code class="bg-white/10 px-1.5 py-0.5 rounded">4242 4242 4242 4242</code> with any future expiry and any CVC.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Message Container -->
+                <div id="checkout-error" class="hidden mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-lg">
+                    <div class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-red-500 flex-shrink-0">error</span>
+                        <div>
+                            <p class="text-red-400 font-medium text-sm">Error</p>
+                            <p id="checkout-error-message" class="text-gray-400 text-xs mt-1"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checkout Button -->
+                <button type="button" 
+                        id="checkout-btn" 
+                        onclick="proceedToStripeCheckout()"
+                        class="w-full rounded-md bg-primary px-3.5 py-4 text-base font-bold text-background-dark shadow-sm hover:bg-white transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span class="material-symbols-outlined">lock</span>
+                    <span id="checkout-btn-text">Proceed to Payment</span>
+                </button>
+
+                <!-- Back Link -->
+                <a href="/cart" class="block text-center mt-6 text-gray-400 hover:text-white transition-colors">
+                    ← Return to Cart
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CHECKOUT JAVASCRIPT - INSIDE CONTENT BLOCK SO IT RUNS! -->
+<!-- ============================================================ -->
+<script>
+console.log('[Checkout] ========== Script loaded! ==========');
+
+// Run immediately when script loads
+(function() {
+    console.log('[Checkout] IIFE running, calling loadCheckoutItems()');
+    loadCheckoutItems();
+})();
+
+function showError(message) {
+    var errorDiv = document.getElementById('checkout-error');
+    var errorMessage = document.getElementById('checkout-error-message');
+    if (errorDiv && errorMessage) {
+        errorMessage.textContent = message;
+        errorDiv.classList.remove('hidden');
+    }
+    console.error('[Checkout Error]', message);
+}
+
+function hideError() {
+    var errorDiv = document.getElementById('checkout-error');
+    if (errorDiv) {
+        errorDiv.classList.add('hidden');
+    }
+}
+
+function loadCheckoutItems() {
+    console.log('[Checkout] loadCheckoutItems() called');
+    hideError();
+    
+    var container = document.getElementById('checkout-items');
+    if (!container) {
+        console.error('[Checkout] ERROR: checkout-items container not found!');
+        return;
+    }
+    console.log('[Checkout] Found checkout-items container');
+    
+    // Get cart from localStorage
+    var cartData = null;
+    var cart = [];
+    
+    try {
+        cartData = localStorage.getItem('cart');
+        console.log('[Checkout] Raw localStorage cart:', cartData);
+        
+        if (cartData && cartData !== 'null' && cartData !== 'undefined' && cartData !== '[]') {
+            cart = JSON.parse(cartData);
+            if (!Array.isArray(cart)) {
+                console.warn('[Checkout] Cart is not an array, resetting');
+                cart = [];
+            }
+        } else {
+            console.log('[Checkout] No valid cart data found');
+            cart = [];
+        }
+    } catch(e) {
+        console.error('[Checkout] JSON parse error:', e);
+        cart = [];
+    }
+    
+    console.log('[Checkout] Parsed cart:', JSON.stringify(cart));
+    console.log('[Checkout] Cart length:', cart.length);
+    
+    var subtotal = 0;
+
+    // If cart is empty
+    if (!cart || cart.length === 0) {
+        console.log('[Checkout] Cart is empty - showing empty state');
+        
+        container.innerHTML = '<li class="py-8 text-center">' +
+            '<span class="material-symbols-outlined text-5xl text-gray-500 mb-4 block">shopping_cart</span>' +
+            '<p class="text-white font-medium mb-2">Your cart is empty</p>' +
+            '<p class="text-gray-400 text-sm mb-4">Add some products before checking out</p>' +
+            '<a href="/category" class="inline-block bg-primary text-background-dark px-6 py-2 rounded-md font-medium hover:bg-white transition-colors">Browse Products</a>' +
+            '</li>';
+        
+        var checkoutBtn = document.getElementById('checkout-btn');
+        var checkoutBtnText = document.getElementById('checkout-btn-text');
+        if (checkoutBtn) {
+            checkoutBtn.disabled = true;
+            checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+        if (checkoutBtnText) {
+            checkoutBtnText.textContent = 'Cart is Empty';
+        }
+        
+        updateTotals(0);
+        return;
+    }
+
+    // Build cart items HTML
+    console.log('[Checkout] Building HTML for', cart.length, 'items');
+    var itemsHTML = '';
+    
+    for (var i = 0; i < cart.length; i++) {
+        var item = cart[i];
+        var itemPrice = parseFloat(item.price) || 0;
+        var itemQty = parseInt(item.quantity) || 1;
+        var itemTotal = itemPrice * itemQty;
+        subtotal += itemTotal;
+        
+        console.log('[Checkout] Item ' + i + ':', item.name, '$' + itemPrice, 'x', itemQty, '= $' + itemTotal);
+        
+        var variantInfo = '';
+        if (item.selectedSize || item.selectedColor) {
+            variantInfo = '<p class="text-xs text-gray-500 mt-1">';
+            if (item.selectedSize) variantInfo += 'Size: ' + item.selectedSize;
+            if (item.selectedSize && item.selectedColor) variantInfo += ' | ';
+            if (item.selectedColor) variantInfo += 'Color: ' + item.selectedColor;
+            variantInfo += '</p>';
+        }
+        
+        var imageSrc = item.image ? '/static/' + item.image : '/static/placeholder.jpg';
+        
+        itemsHTML += '<li class="flex py-6">' +
+            '<div class="h-20 w-20 flex-shrink-0 overflow-hidden rounded-lg border border-white/10">' +
+            '<img src="' + imageSrc + '" alt="' + (item.name || 'Product') + '" class="h-full w-full object-cover object-center">' +
+            '</div>' +
+            '<div class="ml-4 flex flex-1 flex-col">' +
+            '<div class="flex justify-between text-base font-medium text-white">' +
+            '<h3>' + (item.name || 'Product') + '</h3>' +
+            '<p class="ml-4">$' + itemTotal.toFixed(2) + '</p>' +
+            '</div>' +
+            '<p class="text-sm text-gray-400 mt-1">Qty: ' + itemQty + ' @ $' + itemPrice.toFixed(2) + '</p>' +
+            variantInfo +
+            '</div>' +
+            '</li>';
+    }
+    
+    container.innerHTML = itemsHTML;
+    console.log('[Checkout] Items HTML set, subtotal:', subtotal);
+    
+    updateTotals(subtotal);
+    
+    // Enable checkout button
+    var checkoutBtn = document.getElementById('checkout-btn');
+    var checkoutBtnText = document.getElementById('checkout-btn-text');
+    if (checkoutBtn) {
+        checkoutBtn.disabled = false;
+        checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+    }
+    if (checkoutBtnText) {
+        checkoutBtnText.textContent = 'Proceed to Payment';
+    }
+    console.log('[Checkout] Button enabled, ready for checkout');
+}
+
+function updateTotals(subtotal) {
+    var shipping = 10.00;
+    var total = subtotal + shipping;
+    
+    var subtotalEl = document.getElementById('summary-subtotal');
+    var totalEl = document.getElementById('summary-total');
+    
+    if (subtotalEl) subtotalEl.textContent = '$' + subtotal.toFixed(2);
+    if (totalEl) totalEl.textContent = '$' + total.toFixed(2);
+    
+    console.log('[Checkout] Totals updated - Subtotal: $' + subtotal.toFixed(2) + ', Total: $' + total.toFixed(2));
+}
+
+function proceedToStripeCheckout() {
+    console.log('[Checkout] ===== CHECKOUT BUTTON CLICKED =====');
+    hideError();
+    
+    var cartData = localStorage.getItem('cart');
+    var cart = [];
+    
+    try {
+        cart = JSON.parse(cartData) || [];
+    } catch(e) {
+        console.error('[Checkout] Error parsing cart:', e);
+        showError('Error reading cart. Please refresh and try again.');
+        return;
+    }
+    
+    if (!cart || cart.length === 0) {
+        showError('Your cart is empty!');
+        return;
+    }
+
+    console.log('[Checkout] Sending', cart.length, 'items to checkout API');
+
+    // Show loading overlay
+    var overlay = document.getElementById('payment-overlay');
+    if (overlay) overlay.classList.remove('hidden');
+
+    // Disable button
+    var checkoutBtn = document.getElementById('checkout-btn');
+    if (checkoutBtn) checkoutBtn.disabled = true;
+
+    fetch('/api/create-checkout-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: cart })
+    })
+    .then(function(response) {
+        console.log('[Checkout] API response status:', response.status);
+        return response.json().then(function(data) {
+            return { ok: response.ok, status: response.status, data: data };
+        });
+    })
+    .then(function(result) {
+        console.log('[Checkout] API response:', result.data);
+        
+        if (result.ok && result.data.success) {
+            console.log('[Checkout] SUCCESS - Redirecting to Stripe');
+            localStorage.setItem('cart_backup', localStorage.getItem('cart'));
+            localStorage.removeItem('cart');
+            window.location.href = result.data.checkout_url;
+        } else {
+            if (overlay) overlay.classList.add('hidden');
+            if (checkoutBtn) checkoutBtn.disabled = false;
+            
+            var errorMsg = result.data.error || 'Checkout failed. Please try again.';
+            console.error('[Checkout] API Error:', errorMsg);
+            showError(errorMsg);
+            
+            if (result.status === 401) {
+                showError('Please login first. Redirecting to login page...');
+                setTimeout(function() {
+                    window.location.href = '/account?redirect=/checkout';
+                }, 2000);
+            }
+        }
+    })
+    .catch(function(error) {
+        console.error('[Checkout] Network error:', error);
+        if (overlay) overlay.classList.add('hidden');
+        if (checkoutBtn) checkoutBtn.disabled = false;
+        showError('Network error: ' + error.message);
+    });
+}
+
+// Restore cart from backup if needed
+window.addEventListener('pageshow', function() {
+    var cart = [];
+    try { cart = JSON.parse(localStorage.getItem('cart')) || []; } catch(e) {}
+    var backup = localStorage.getItem('cart_backup');
+    
+    if ((!cart || cart.length === 0) && backup) {
+        console.log('[Checkout] Restoring cart from backup');
+        localStorage.setItem('cart', backup);
+        localStorage.removeItem('cart_backup');
+        loadCheckoutItems();
+    }
+});
+</script>
+{% endblock %}

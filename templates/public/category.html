@@ -1,0 +1,303 @@
+{% extends "public/base.html" %}
+{% block title %}Shop | Huckberry{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+    
+    <div class="flex items-baseline justify-between border-b border-white/10 pb-6 mb-10">
+        <h1 class="text-3xl font-bold tracking-tight text-white">Shop All</h1>
+        
+        <div class="flex items-center gap-4">
+            <input type="hidden" id="url-search-query" value="{{ current_query or '' }}">
+            
+            <div class="relative">
+                <select id="sort-select" onchange="sortProducts()" 
+                        aria-label="Sort products by"
+                        title="Choose how to sort products"
+                        class="block w-full rounded-md border-0 bg-surface-dark py-1.5 pl-3 pr-10 text-gray-300 ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-primary sm:text-sm sm:leading-6">
+                    <option value="default">Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="lg:grid lg:grid-cols-4 lg:gap-x-8">
+        
+        <aside class="hidden lg:block space-y-10">
+            <div>
+                <h3 class="text-sm font-medium text-white border-b border-white/10 pb-2 mb-4">Category</h3>
+                <div class="space-y-3">
+                    <!-- Show "All Categories"-->
+                    <div class="flex items-center">
+                        <input id="cat-all" 
+                               name="category" 
+                               value="" 
+                               type="checkbox" 
+                               class="filter-checkbox h-4 w-4 rounded border-gray-600 bg-surface-dark text-primary focus:ring-primary"
+                               {% if not current_category %}checked{% endif %}>
+                        <label for="cat-all" class="ml-3 text-sm text-gray-300">All Categories</label>
+                    </div>
+                    
+                    <!-- Dynamic categories from backend -->
+                    {% if categories %}
+                        {% for cat in categories %}
+                        <div class="flex items-center">
+                            <input id="cat-{{ cat.slug|lower }}" 
+                                   name="category" 
+                                   value="{{ cat.name }}" 
+                                   type="checkbox" 
+                                   class="filter-checkbox h-4 w-4 rounded border-gray-600 bg-surface-dark text-primary focus:ring-primary"
+                                   {% if current_category and current_category|lower == cat.name|lower %}checked{% endif %}>
+                            <label for="cat-{{ cat.slug|lower }}" class="ml-3 text-sm text-gray-300">{{ cat.name }}</label>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <!-- Fallback static categories -->
+                        {% for cat in ['Hiking', 'Camping', 'Jackets', 'Tops', 'Bottoms', 'Accessories', 'Bags', 'Shorts', 'Footwear', 'Sunglasses', 'Sweaters'] %}
+                        <div class="flex items-center">
+                            <input id="cat-{{ cat|lower }}" 
+                                   name="category" 
+                                   value="{{ cat }}" 
+                                   type="checkbox" 
+                                   class="filter-checkbox h-4 w-4 rounded border-gray-600 bg-surface-dark text-primary focus:ring-primary"
+                                   {% if current_category and current_category|lower == cat|lower %}checked{% endif %}>
+                            <label for="cat-{{ cat|lower }}" class="ml-3 text-sm text-gray-300">{{ cat }}</label>
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Featured Filter -->
+            <div>
+                <h3 class="text-sm font-medium text-white border-b border-white/10 pb-2 mb-4">Collections</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center">
+                        <input id="filter-featured" 
+                               name="featured" 
+                               type="checkbox" 
+                               onchange="filterProducts()" 
+                               class="filter-checkbox h-4 w-4 rounded border-gray-600 bg-surface-dark text-primary focus:ring-primary">
+                        <label for="filter-featured" class="ml-3 text-sm text-gray-300">Bestsellers Only</label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="lg:col-span-3">
+            <div id="product-grid" class="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
+                {% if products %}
+                    {% for product in products %}
+                    <div class="group relative bg-surface-dark rounded-xl overflow-hidden border border-white/5 hover:border-primary/50 transition-all product-card"
+                         data-category="{% if product.categories %}{{ product.categories|join(',') }}{% endif %}"
+                         data-name="{{ product.name }}"
+                         data-price="{{ product.price }}"
+                         data-featured="{{ 'true' if product.featured else 'false' }}"
+                         data-categories="{% if product.categories %}{{ product.categories|join(',') }}{% endif %}">
+                        
+                        <!-- Featured Badge -->
+                        {% if product.featured %}
+                        <div class="absolute top-3 left-3 z-10">
+                            <span class="inline-flex items-center rounded-full bg-primary/90 px-2 py-1 text-xs font-medium text-background-dark">
+                                BESTSELLER
+                            </span>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="aspect-h-1 aspect-w-1 w-full overflow-hidden bg-gray-800 lg:aspect-none lg:h-64">
+                            <img src="/static/{{ product.main_image }}" 
+                                 alt="{{ product.name }}" 
+                                 class="h-full w-full object-cover object-center lg:h-full lg:w-full opacity-80 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        
+                        <div class="p-4 flex flex-col justify-between h-40">
+                            <div>
+                                <h3 class="text-sm font-medium text-white">
+                                    <a href="/product/{{ product.id }}">
+                                        <span aria-hidden="true" class="absolute inset-0"></span>
+                                        {{ product.name }}
+                                    </a>
+                                </h3>
+                                {% if product.categories and product.categories|length > 0 %}
+                                <p class="mt-1 text-sm text-gray-400">{{ product.categories[0] }}</p>
+                                {% endif %}
+                            </div>
+                            <div class="flex items-center justify-between mt-2">
+                                <p class="text-base font-medium text-primary">${{ product.price }}</p>
+                                <button class="add-to-cart-btn relative z-10 rounded-full bg-white/10 p-2 text-gray-400 hover:text-white hover:bg-primary transition-colors"
+                                        data-id="{{ product.id }}"
+                                        data-name="{{ product.name }}"
+                                        data-price="{{ product.price }}"
+                                        data-image="{{ product.main_image }}"
+                                        data-has-variants="{% if product.available_sizes and product.available_sizes|length > 0 %}true{% else %}false{% endif %}"
+                                        onclick="handleAddToCart(this)">
+                                    <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-gray-400 col-span-full text-center py-10">No products found.</p>
+                {% endif %}
+            </div>
+            <div id="no-results" class="hidden py-12 text-center text-gray-500">
+                No products match your filters.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        filterProducts(); // Apply filters on load
+        
+        // Set up category checkboxes to work like radio buttons
+        setupCategoryCheckboxes();
+    });
+
+    // Make category checkboxes work like radio buttons (only one selected at a time)
+    function setupCategoryCheckboxes() {
+        const categoryCheckboxes = document.querySelectorAll('input[name="category"]');
+        
+        categoryCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    // Uncheck all other category checkboxes
+                    categoryCheckboxes.forEach(cb => {
+                        if (cb !== this) {
+                            cb.checked = false;
+                        }
+                    });
+                }
+                filterProducts();
+            });
+        });
+    }
+
+    // --- 1. FILTER LOGIC --- 
+    function filterProducts() {
+        const checkboxes = document.querySelectorAll('.filter-checkbox:checked');
+        const selectedCats = Array.from(checkboxes)
+            .filter(cb => cb.name === 'category' && cb.value !== '')
+            .map(cb => cb.value.toLowerCase());
+        
+        // Check if "All Categories" is selected
+        const allCategoriesSelected = document.getElementById('cat-all')?.checked || false;
+        
+        // Get the Bestsellers Only checkbox separately
+        const bestsellersOnly = document.getElementById('filter-featured')?.checked || false;
+        
+        const urlSearchInput = document.getElementById('url-search-query');
+        const urlSearch = urlSearchInput ? urlSearchInput.value.toLowerCase() : '';
+        
+        const cards = document.querySelectorAll('.product-card');
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const cardCats = card.getAttribute('data-category').toLowerCase();
+            const cardName = card.getAttribute('data-name').toLowerCase();
+            const isFeatured = card.getAttribute('data-featured') === 'true';
+            
+            // Category filter:
+            const catMatch = allCategoriesSelected || selectedCats.length === 0 || 
+                             selectedCats.some(cat => cardCats.includes(cat));
+            
+            // Search filter
+            const searchMatch = !urlSearch || cardName.includes(urlSearch);
+            
+            // Featured filter: 
+            const featuredMatch = !bestsellersOnly || isFeatured;
+
+            if (catMatch && searchMatch && featuredMatch) {
+                card.classList.remove('hidden');
+                visibleCount++;
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+
+        const noResults = document.getElementById('no-results');
+        if (visibleCount === 0) {
+            noResults.classList.remove('hidden');
+        } else {
+            noResults.classList.add('hidden');
+        }
+    }
+
+    // --- SORT LOGIC ---
+    function sortProducts() {
+        const grid = document.getElementById('product-grid');
+        const sortValue = document.getElementById('sort-select').value;
+        const cards = Array.from(grid.getElementsByClassName('product-card'));
+
+        cards.sort((a, b) => {
+            const priceA = parseFloat(a.getAttribute('data-price'));
+            const priceB = parseFloat(b.getAttribute('data-price'));
+            const featuredA = a.getAttribute('data-featured') === 'true';
+            const featuredB = b.getAttribute('data-featured') === 'true';
+
+            if (sortValue === 'default') {
+                // Featured items first, then by name
+                if (featuredA && !featuredB) return -1;
+                if (!featuredA && featuredB) return 1;
+                return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
+            } else if (sortValue === 'price-asc') {
+                return priceA - priceB;
+            } else if (sortValue === 'price-desc') {
+                return priceB - priceA;
+            }
+            return 0;
+        });
+
+        cards.forEach(card => grid.appendChild(card));
+    }
+
+    // --- ADD TO CART ---
+    function handleAddToCart(button) {
+        const id = button.getAttribute('data-id');
+        const name = button.getAttribute('data-name');
+        const price = parseFloat(button.getAttribute('data-price'));
+        const image = button.getAttribute('data-image');
+        const hasVariants = button.getAttribute('data-has-variants') === 'true';
+        
+        if (hasVariants) {
+            window.location.href = `/product/${id}`;
+        } else {
+            // Simple product - add directly to cart
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ 
+                    id, 
+                    name, 
+                    price, 
+                    image, 
+                    quantity: 1,
+                    selectedSize: null,
+                    selectedColor: null
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            if (typeof updateCartCount === "function") updateCartCount();
+            
+            // Show success message
+            if (typeof showToast === "function") {
+                showToast(`Added ${name} to cart!`, 'success');
+            }
+            
+            // Redirect to cart page
+            setTimeout(() => {
+                window.location.href = '/cart';
+            }, 500);
+        }
+    }
+</script>
+{% endblock %}

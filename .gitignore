@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.zip
+
+/data/admins.json
+/data/users.json
+/data/sessions.json
+/data/purchases.json
+/public/uploads/

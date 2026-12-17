@@ -1,0 +1,934 @@
+{% extends "public/base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+    <div class="lg:grid lg:grid-cols-2 lg:gap-x-16">
+        <!-- Image Gallery Section -->
+        <div class="space-y-4">
+            <!-- Main Image -->
+            <div class="aspect-h-4 aspect-w-3 overflow-hidden rounded-2xl bg-surface-dark border border-white/10">
+                <img id="main-image" src="/static/{{ product.main_image }}" alt="{{ product.name }}" 
+                     class="h-full w-full object-cover object-center">
+            </div>
+            
+            <!-- Thumbnail Images -->
+            <div class="grid grid-cols-4 gap-4">
+                <!-- Main Image Thumbnail -->
+                <button class="thumbnail-btn aspect-square overflow-hidden rounded-lg bg-surface-dark border border-primary/50 hover:border-primary"
+                        aria-label="View main image of {{ product.name }}"
+                        data-image="/static/{{ product.main_image }}">
+                    <img src="/static/{{ product.main_image }}" alt="{{ product.name }}" 
+                         class="h-full w-full object-cover object-center">
+                </button>
+                
+                <!-- Additional Images -->
+                {% for img in product.additional_images %}
+                <button class="thumbnail-btn aspect-square overflow-hidden rounded-lg bg-surface-dark border border-white/10 hover:border-primary"
+                        aria-label="View {{ product.name }} - image {{ loop.index + 1 }}"
+                        data-image="/static/{{ img }}">
+                    <img src="/static/{{ img }}" 
+                         alt="{{ product.name }} - view {{ loop.index + 1 }}"
+                         onerror="this.onerror=null; this.src='https://placehold.co/200x200/181b21/ffffff?text=View+{{ loop.index + 1 }}';"
+                         class="h-full w-full object-cover object-center">
+                </button>
+                {% endfor %}
+                
+                <!-- Placeholder if less than 4 images -->
+                {% for i in range(4 - (1 + product.additional_images|length)) %}
+                <div class="aspect-square overflow-hidden rounded-lg bg-surface-dark border border-white/10 flex items-center justify-center">
+                    <span class="text-gray-500 text-xs">Image {{ loop.index + product.additional_images|length + 1 }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Product Info Section -->
+        <div class="mt-10 lg:mt-0 lg:self-center">
+            <!-- Breadcrumb Navigation -->
+            <nav aria-label="Breadcrumb" class="mb-4">
+                {% if product.categories and product.categories[0] %}
+                <ol class="flex items-center gap-1 text-sm text-gray-400">
+                    <li class="flex items-center">
+                        <a href="/" class="hover:text-primary">Home</a>
+                        <span class="mx-1">/</span>
+                    </li>
+                    <li class="flex items-center">
+                        <a href="/category" class="hover:text-primary">Shop</a>
+                        <span class="mx-1">/</span>
+                    </li>
+                    <li class="flex items-center">
+                        <a href="/category?category={{ product.categories[0] }}" class="hover:text-primary">{{ product.categories[0] }}</a>
+                        <span class="mx-1">/</span>
+                    </li>
+                    <li class="flex items-center">
+                        <span class="text-primary">{{ product.name }}</span>
+                    </li>
+                </ol>
+                {% else %}
+                <ol class="flex items-center gap-1 text-sm text-gray-400">
+                    <li class="flex items-center">
+                        <a href="/" class="hover:text-primary">Home</a>
+                        <span class="mx-1">/</span>
+                    </li>
+                    <li class="flex items-center">
+                        <a href="/category" class="hover:text-primary">Shop</a>
+                        <span class="mx-1">/</span>
+                    </li>
+                    <li class="flex items-center">
+                        <span class="text-primary">{{ product.name }}</span>
+                    </li>
+                </ol>
+                {% endif %}
+            </nav>
+
+            <h1 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">{{ product.name }}</h1>
+            
+            <!-- Rating and Price -->
+            <div class="mt-4 flex items-center gap-4">
+                <p class="text-2xl tracking-tight text-primary">${{ product.price }}</p>
+                <div class="flex items-center">
+                    <span class="material-symbols-outlined text-yellow-400 text-sm">star</span>
+                    <span class="material-symbols-outlined text-yellow-400 text-sm">star</span>
+                    <span class="material-symbols-outlined text-yellow-400 text-sm">star</span>
+                    <span class="material-symbols-outlined text-yellow-400 text-sm">star</span>
+                    <span class="material-symbols-outlined text-gray-400 text-sm">star</span>
+                    <span class="ml-2 text-sm text-gray-400">48 (124)</span>
+                </div>
+            </div>
+
+            <!-- Featured Badge -->
+            {% if product.featured %}
+            <div class="mt-2">
+                <span class="inline-flex items-center rounded-full bg-primary/20 px-3 py-1 text-xs font-medium text-primary border border-primary/30">
+                    <span class="material-symbols-outlined text-sm mr-1">star</span>
+                    BESTSELLER
+                </span>
+            </div>
+            {% endif %}
+
+            <div class="mt-6 space-y-6">
+                <p class="text-base text-gray-300">{{ product.description }}</p>
+                
+                <!-- Color Selection -->
+                <div>
+                    <h3 class="text-sm font-medium text-white mb-3">Color</h3>
+                    <div class="flex flex-wrap gap-2" id="color-buttons-container">
+                        {% for color in product.available_colors %}
+                        {% set color_classes = {
+                            "Forest Green": "bg-green-800",
+                            "Black": "bg-black",
+                            "Navy Blue": "bg-blue-900",
+                            "Slate Gray": "bg-gray-800",
+                            "Brown": "bg-amber-900",
+                            "Blue": "bg-blue-600",
+                            "Red": "bg-red-700",
+                            "Gray": "bg-gray-500",
+                            "White": "bg-white border border-gray-400"
+                        } %}
+                        <button class="color-btn w-10 h-10 rounded-full {{ color_classes.get(color, 'bg-gray-800') }} border-2 border-white/10 hover:border-white/30 transition-all"
+                                data-color="{{ color }}"
+                                aria-label="Select {{ color }} color">
+                            <span class="sr-only">{{ color }}</span>
+                        </button>
+                        {% endfor %}
+                    </div>
+                    <p id="selected-color-text" class="mt-2 text-sm text-primary hidden">
+                        Selected: <span id="selected-color-name"></span>
+                    </p>
+                </div>
+                
+                <!-- Size Selection -->
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-sm font-medium text-white">Size</h3>
+                        <a href="#" class="text-xs text-primary hover:underline">Size Guide</a>
+                    </div>
+                    <div class="grid grid-cols-5 gap-2" id="size-buttons-container">
+                        {% for size in product.available_sizes %}
+                        <button class="size-btn py-2 text-sm font-medium rounded-md border border-white/10 hover:border-primary hover:bg-white/5 text-gray-300 hover:text-white transition-colors"
+                                data-size="{{ size }}"
+                                aria-label="Select size {{ size }}">
+                            {{ size }}
+                        </button>
+                        {% endfor %}
+                    </div>
+                    <p id="selected-size-text" class="mt-2 text-sm text-primary hidden">
+                        Selected: <span id="selected-size-name"></span>
+                    </p>
+                    
+                    <!-- Stock Status -->
+                    <div class="mt-4 flex items-center justify-between">
+                        <div id="stock-status" class="flex items-center gap-2 text-sm text-gray-400">
+                            <span class="material-symbols-outlined">info</span>
+                            <span>Select options to see availability</span>
+                        </div>
+                        <div id="variant-stock" class="hidden text-sm text-gray-400">
+                            <span class="material-symbols-outlined text-sm mr-1">inventory</span>
+                            <span id="stock-count">0</span> available
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add to Cart Button (Hidden for admins) -->
+            <div class="mt-10" id="cart-section">
+                <!-- Regular Add to Cart Button -->
+                <button id="add-to-cart-btn"
+                        data-id="{{ product.id }}"
+                        data-name="{{ product.name }}"
+                        data-price="{{ product.price }}"
+                        data-image="{{ product.main_image }}"
+                        data-stock="{{ product.stock }}"
+                        class="flex w-full items-center justify-center rounded-md bg-primary px-8 py-4 text-base font-bold text-background-dark hover:bg-white transition-colors disabled:cursor-pointer"
+                        onmouseenter="handleButtonHover()"
+                        onmouseleave="handleButtonLeave()"
+                        disabled>
+                    Select Size & Color
+                </button>
+                
+                <!-- Notify Me Button (shown on hover when out of stock) -->
+                <button id="notify-me-btn"
+                        class="hidden flex w-full items-center justify-center gap-2 rounded-md bg-blue-600 px-8 py-4 text-base font-bold text-white hover:bg-blue-700 transition-colors"
+                        onmouseleave="handleNotifyBtnLeave()">
+                    <span class="material-symbols-outlined">notifications</span>
+                    Notify Me When Available
+                </button>
+                
+                <!-- Notify Success Message -->
+                <div id="notify-success-message" class="hidden mt-3 p-3 bg-green-500/10 border border-green-500/20 rounded-lg">
+                    <div class="flex items-center gap-2 text-green-400">
+                        <span class="material-symbols-outlined">check_circle</span>
+                        <span class="text-sm">We'll notify you when this item is back in stock!</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Admin Message (shown only for admins) -->
+            <div id="admin-message" class="hidden mt-10 p-4 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
+                <div class="flex items-center gap-3 text-yellow-400">
+                    <span class="material-symbols-outlined">admin_panel_settings</span>
+                    <div>
+                        <p class="font-medium">Admin Mode</p>
+                        <p class="text-sm text-yellow-400/70">Shopping cart is disabled for administrators.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Features -->
+            <div class="mt-8 grid grid-cols-2 gap-4 text-sm">
+                <div class="flex items-center gap-2 text-gray-400">
+                    <span class="material-symbols-outlined text-primary">water_drop</span>
+                    <span>Water Resistant</span>
+                </div>
+                <div class="flex items-center gap-2 text-gray-400">
+                    <span class="material-symbols-outlined text-primary">local_shipping</span>
+                    <span>Free Shipping - $100+</span>
+                </div>
+                <div class="flex items-center gap-2 text-gray-400">
+                    <span class="material-symbols-outlined text-primary">verified</span>
+                    <span>Lifetime Warranty</span>
+                </div>
+                <div class="flex items-center gap-2 text-gray-400">
+                    <span class="material-symbols-outlined text-primary">recycling</span>
+                    <span>Recycled Materials</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .color-btn:disabled,
+    .size-btn:disabled {
+        pointer-events: none;
+        opacity: 0.3;
+    }
+    
+    /* Unavailable items look normal and are clickable */
+    .size-btn.unavailable {
+        cursor: pointer;
+        pointer-events: auto;
+    }
+    
+    .color-btn.unavailable {
+        cursor: pointer;
+        pointer-events: auto;
+    }
+    
+    .color-btn.selected {
+        border-color: #D4A373 !important;
+        border-width: 3px;
+        transform: scale(1.1);
+    }
+    
+    .size-btn.selected {
+        border-color: #D4A373 !important;
+        background-color: rgba(212, 163, 115, 0.1) !important;
+        color: #D4A373 !important;
+        font-weight: 600;
+    }
+    
+    .size-btn.low-stock {
+        position: relative;
+        border-color: #f59e0b !important;
+    }
+    
+    .size-btn.low-stock::after {
+        content: '!';
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: #f59e0b;
+        color: white;
+        font-size: 10px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+
+<!-- Product Data -->
+<script type="application/json" id="product-data">
+{
+    "stock": {{ product.stock|default(0)|tojson }},
+    "availableSizes": {{ product.available_sizes|default(["S", "M", "L", "XL"])|tojson }},
+    "availableColors": {{ product.available_colors|default(["Forest Green", "Black", "Navy Blue"])|tojson }}
+}
+</script>
+
+<script>
+    const productData = JSON.parse(document.getElementById('product-data').textContent);
+    
+    let selectedSize = null;
+    let selectedColor = null;
+    let currentProductId = null;
+    let productVariants = [];
+    let productTotalStock = productData.stock;
+    let productAvailableSizes = productData.availableSizes;
+    let productAvailableColors = productData.availableColors;
+    let isAdminUser = false;  // Track if current user is admin
+    
+    // Check if user is admin and hide cart functionality
+    async function checkAdminStatus() {
+        try {
+            const response = await fetch('/api/check-auth');
+            const data = await response.json();
+            
+            if (data.is_admin) {
+                isAdminUser = true;
+                // Hide cart section, show admin message
+                document.getElementById('cart-section').classList.add('hidden');
+                document.getElementById('admin-message').classList.remove('hidden');
+                console.log('Admin user detected - cart disabled');
+            }
+        } catch (error) {
+            console.log('Auth check completed');
+        }
+    }
+    
+    // Image Gallery Function
+    function changeImage(src, clickedButton) {
+        const mainImage = document.getElementById('main-image');
+        if (mainImage) {
+            mainImage.src = src;
+        }
+        
+        // Update active thumbnail
+        document.querySelectorAll('.thumbnail-btn').forEach(btn => {
+            btn.classList.remove('border-primary/50');
+            btn.classList.add('border-white/10');
+        });
+        
+        if (clickedButton) {
+            clickedButton.classList.remove('border-white/10');
+            clickedButton.classList.add('border-primary/50');
+        }
+    }
+
+    // Initialize product data
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Initializing product details page');
+        
+        // Check admin status first
+        checkAdminStatus();
+        
+        const addToCartBtn = document.getElementById('add-to-cart-btn');
+        if (addToCartBtn) {
+            currentProductId = addToCartBtn.getAttribute('data-id');
+            console.log('Product ID:', currentProductId);
+        }
+        
+        // Load variants for this product
+        if (currentProductId) {
+            loadVariants(currentProductId);
+        }
+        
+        // Set up Notify Me button handler
+        const notifyMeBtn = document.getElementById('notify-me-btn');
+        if (notifyMeBtn) {
+            notifyMeBtn.addEventListener('click', function() {
+                // Show success message
+                const notifySuccessMsg = document.getElementById('notify-success-message');
+                
+                notifySuccessMsg.classList.remove('hidden');
+                
+                // Change button text temporarily
+                this.innerHTML = '<span class="material-symbols-outlined">check</span> Notification Set!';
+                this.disabled = true;
+                this.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+                this.classList.add('bg-green-600');
+                
+                // Reset after 3 seconds
+                setTimeout(() => {
+                    this.innerHTML = '<span class="material-symbols-outlined">notifications</span> Notify Me When Available';
+                    this.disabled = false;
+                    this.classList.remove('bg-green-600');
+                    this.classList.add('bg-blue-600', 'hover:bg-blue-700');
+                }, 3000);
+            });
+        }
+        
+        // Set up event listeners
+        document.querySelectorAll('.color-btn').forEach(btn => {
+            btn.addEventListener('click', function(event) {
+                event.preventDefault();
+                event.stopPropagation();
+                const color = this.getAttribute('data-color');
+                if (color) {
+                    selectColor(color, this);
+                }
+            });
+        });
+        
+        document.querySelectorAll('.size-btn').forEach(btn => {
+            btn.addEventListener('click', function(event) {
+                event.preventDefault();
+                event.stopPropagation();
+                const size = this.getAttribute('data-size');
+                if (size) {
+                    selectSize(size, this);
+                }
+            });
+        });
+        
+        document.querySelectorAll('.thumbnail-btn').forEach(btn => {
+            btn.addEventListener('click', function(event) {
+                event.preventDefault();
+                event.stopPropagation();
+                const imageSrc = this.getAttribute('data-image');
+                if (imageSrc) {
+                    changeImage(imageSrc, this);
+                }
+            });
+        });
+    });
+
+    // Load all variants from API
+    async function loadVariants(productId) {
+        try {
+            console.log('Loading variants for product:', productId);
+            // First try to load from global productVariants if available
+            if (window.productVariants && window.productVariants.length > 0) {
+                productVariants = window.productVariants;
+                console.log('Using preloaded variants:', productVariants);
+            } else {
+                // Try to load from API
+                const response = await fetch(`/api/products/${productId}/variants`);
+                if (response.ok) {
+                    productVariants = await response.json();
+                    console.log('Loaded variants from API:', productVariants);
+                } else {
+                    // If no variants API, create default variants from available sizes and colors
+                    console.log('Creating default variants from available options');
+                    productVariants = createDefaultVariants();
+                }
+            }
+            
+            // After loading variants, update UI
+            updateAvailableSizesAndColors();
+            
+        } catch (error) {
+            console.error('Error loading variants:', error);
+            // Create default variants as fallback
+            productVariants = createDefaultVariants();
+            updateAvailableSizesAndColors();
+        }
+    }
+    
+    // Create default variants from available sizes and colors
+    function createDefaultVariants() {
+        const variants = [];
+        if (productAvailableSizes && productAvailableColors) {
+            productAvailableSizes.forEach(size => {
+                productAvailableColors.forEach(color => {
+                    variants.push({
+                        size: size,
+                        color: color,
+                        stock: productTotalStock || 10,
+                        price: parseFloat(document.getElementById('add-to-cart-btn')?.getAttribute('data-price')) || 0
+                    });
+                });
+            });
+        }
+        console.log('Created default variants:', variants);
+        return variants;
+    }
+    
+    // Fallback function if variants API is not available
+    function updateUIWithGeneralStock() {
+        const addToCartBtn = document.getElementById('add-to-cart-btn');
+        const notifyMeBtn = document.getElementById('notify-me-btn');
+        const stockStatus = document.getElementById('stock-status');
+        const variantStock = document.getElementById('variant-stock');
+        const stockCount = document.getElementById('stock-count');
+        
+        // Update with general product stock
+        if (productTotalStock > 0) {
+            stockCount.textContent = productTotalStock;
+            variantStock.classList.remove('hidden');
+            
+            if (selectedSize && selectedColor) {
+                addToCartBtn.classList.remove('hidden');
+                addToCartBtn.disabled = false;
+                addToCartBtn.textContent = 'Add to Cart & Checkout';
+                notifyMeBtn.classList.add('hidden');
+                stockStatus.innerHTML = '<span class="material-symbols-outlined text-green-400">check_circle</span><span class="text-green-400">In Stock</span>';
+            } else {
+                addToCartBtn.classList.remove('hidden');
+                addToCartBtn.disabled = true;
+                addToCartBtn.textContent = 'Select Size & Color';
+                notifyMeBtn.classList.add('hidden');
+                stockStatus.innerHTML = '<span class="material-symbols-outlined text-gray-400">info</span><span class="text-gray-400">Select options to see availability</span>';
+            }
+        } else {
+            // Out of stock - show Notify Me button
+            addToCartBtn.classList.add('hidden');
+            notifyMeBtn.classList.remove('hidden');
+            stockStatus.innerHTML = '<span class="material-symbols-outlined text-red-400">cancel</span><span class="text-red-400">Out of Stock</span>';
+            variantStock.classList.add('hidden');
+        }
+    }
+
+    // Size Selection
+    function selectSize(size, element) {
+        // If clicking the same size again, deselect it
+        if (selectedSize === size) {
+            element.classList.remove('selected', 'border-primary', 'bg-primary/10', 'text-white');
+            element.classList.add('border-white/10', 'text-gray-300');
+            selectedSize = null;
+            const selectedSizeText = document.getElementById('selected-size-text');
+            if (selectedSizeText) selectedSizeText.classList.add('hidden');
+            
+            // Reset color selection
+            if (selectedColor) {
+                document.querySelectorAll('.color-btn').forEach(btn => {
+                    btn.classList.remove('selected', 'border-primary');
+                    btn.classList.add('border-white/10');
+                });
+                selectedColor = null;
+                document.getElementById('selected-color-text').classList.add('hidden');
+            }
+            
+            // Update UI to show all options
+            updateAvailableSizesAndColors();
+            checkVariant();
+            return;
+        }
+        
+        // Clear all size selections
+        document.querySelectorAll('.size-btn').forEach(b => {
+            b.classList.remove('selected', 'border-primary', 'bg-primary/10', 'text-white');
+            b.classList.add('border-white/10', 'text-gray-300');
+        });
+        
+        // Apply selection to clicked element
+        element.classList.remove('border-white/10', 'text-gray-300');
+        element.classList.add('selected', 'border-primary', 'bg-primary/10', 'text-white');
+        
+        selectedSize = size;
+        const selectedSizeName = document.getElementById('selected-size-name');
+        const selectedSizeText = document.getElementById('selected-size-text');
+        if (selectedSizeName) selectedSizeName.textContent = size;
+        if (selectedSizeText) selectedSizeText.classList.remove('hidden');
+        
+        // Update available colors based on selected size
+        updateAvailableColorsForSize(size);
+        checkVariant();
+    }
+
+    // Color Selection
+    function selectColor(color, element) {
+        // If clicking the same color again, deselect it
+        if (selectedColor === color) {
+            element.classList.remove('selected', 'border-primary');
+            element.classList.add('border-white/10');
+            selectedColor = null;
+            const selectedColorText = document.getElementById('selected-color-text');
+            if (selectedColorText) selectedColorText.classList.add('hidden');
+            
+            // Reset size selection
+            if (selectedSize) {
+                document.querySelectorAll('.size-btn').forEach(btn => {
+                    btn.classList.remove('selected', 'border-primary', 'bg-primary/10', 'text-white');
+                    btn.classList.add('border-white/10', 'text-gray-300');
+                });
+                selectedSize = null;
+                document.getElementById('selected-size-text').classList.add('hidden');
+            }
+            
+            // Update UI to show all options
+            updateAvailableSizesAndColors();
+            checkVariant();
+            return;
+        }
+        
+        // Clear all color selections
+        document.querySelectorAll('.color-btn').forEach(b => {
+            b.classList.remove('selected', 'border-primary');
+            b.classList.add('border-white/10');
+        });
+        
+        // Apply selection to clicked element
+        element.classList.remove('border-white/10');
+        element.classList.add('selected', 'border-primary');
+        
+        selectedColor = color;
+        const selectedColorName = document.getElementById('selected-color-name');
+        const selectedColorText = document.getElementById('selected-color-text');
+        if (selectedColorName) selectedColorName.textContent = color;
+        if (selectedColorText) selectedColorText.classList.remove('hidden');
+        
+        // Update available sizes based on selected color
+        updateAvailableSizesForColor(color);
+        checkVariant();
+    }
+
+    // Update both sizes and colors based on available variants
+    function updateAvailableSizesAndColors() {
+        updateAllSizeButtons();
+        updateAllColorButtons();
+    }
+
+    // Update all size buttons based on current selection
+    function updateAllSizeButtons() {
+        const sizeButtons = document.querySelectorAll('.size-btn');
+        
+        sizeButtons.forEach(btn => {
+            const size = btn.getAttribute('data-size');
+            
+            // Check if this size is available for any color
+            const availableColorsForSize = getAvailableColorsForSize(size);
+            const hasAnyVariant = availableColorsForSize.length > 0;
+            
+            // Don't disable - allow clicking to show Notify Me
+            btn.disabled = false;
+            
+            if (hasAnyVariant) {
+                btn.classList.remove('unavailable');
+                
+                // Check stock for selected color
+                if (selectedColor) {
+                    const variant = findVariant(size, selectedColor);
+                    const hasStock = variant && variant.stock > 0;
+                    
+                    if (!hasStock) {
+                        btn.classList.add('unavailable');
+                        // Don't disable - allow selection for Notify Me
+                    }
+                }
+                
+                // Highlight selected size
+                if (selectedSize === size) {
+                    btn.classList.add('selected', 'border-primary', 'bg-primary/10', 'text-white');
+                } else {
+                    btn.classList.remove('selected', 'border-primary', 'bg-primary/10', 'text-white');
+                    btn.classList.add('border-white/10', 'text-gray-300');
+                }
+            } else {
+                btn.classList.add('unavailable');
+                // Don't disable - allow selection for Notify Me
+                if (selectedSize === size) {
+                    // Keep selected but mark as unavailable
+                    btn.classList.add('selected');
+                }
+            }
+        });
+    }
+
+    // Update all color buttons based on current selection
+    function updateAllColorButtons() {
+        const colorButtons = document.querySelectorAll('.color-btn');
+        
+        colorButtons.forEach(btn => {
+            const color = btn.getAttribute('data-color');
+            
+            // Check if this color is available for any size
+            const availableSizesForColor = getAvailableSizesForColor(color);
+            const hasAnyVariant = availableSizesForColor.length > 0;
+            
+            // Don't disable - allow clicking to show Notify Me
+            btn.disabled = false;
+            
+            if (hasAnyVariant) {
+                btn.classList.remove('unavailable');
+                
+                // Check stock for selected size
+                if (selectedSize) {
+                    const variant = findVariant(selectedSize, color);
+                    const hasStock = variant && variant.stock > 0;
+                    
+                    if (!hasStock) {
+                        btn.classList.add('unavailable');
+                        // Don't disable - allow selection for Notify Me
+                    }
+                }
+                
+                // Highlight selected color
+                if (selectedColor === color) {
+                    btn.classList.add('selected', 'border-primary');
+                } else {
+                    btn.classList.remove('selected', 'border-primary');
+                    btn.classList.add('border-white/10');
+                }
+            } else {
+                btn.classList.add('unavailable');
+                // Don't disable - allow selection for Notify Me
+                if (selectedColor === color) {
+                    // Keep selected but mark as unavailable
+                    btn.classList.add('selected');
+                }
+            }
+        });
+    }
+
+    // Update colors based on selected size
+    function updateAvailableColorsForSize(selectedSizeParam) {
+        const colorButtons = document.querySelectorAll('.color-btn');
+        
+        colorButtons.forEach(btn => {
+            const color = btn.getAttribute('data-color');
+            const variant = findVariant(selectedSizeParam, color);
+            const hasStock = variant && variant.stock > 0;
+            
+            // Don't disable - allow clicking for Notify Me
+            btn.disabled = false;
+            
+            if (hasStock) {
+                btn.classList.remove('unavailable');
+            } else {
+                btn.classList.add('unavailable');
+            }
+            
+            // Highlight if this is the selected color
+            if (selectedColor === color) {
+                btn.classList.add('selected', 'border-primary');
+                btn.classList.remove('border-white/10');
+            } else {
+                btn.classList.remove('selected', 'border-primary');
+                btn.classList.add('border-white/10');
+            }
+        });
+    }
+
+    // Update sizes based on selected color
+    function updateAvailableSizesForColor(selectedColorParam) {
+        const sizeButtons = document.querySelectorAll('.size-btn');
+        
+        sizeButtons.forEach(btn => {
+            const size = btn.getAttribute('data-size');
+            const variant = findVariant(size, selectedColorParam);
+            const stock = variant ? variant.stock : 0;
+            const hasStock = stock > 0;
+            
+            // Don't disable - allow clicking for Notify Me
+            btn.disabled = false;
+            
+            if (hasStock) {
+                btn.classList.remove('unavailable');
+                // Add low stock warning
+                if (stock < 5) {
+                    btn.classList.add('low-stock');
+                } else {
+                    btn.classList.remove('low-stock');
+                }
+            } else {
+                btn.classList.add('unavailable');
+                btn.classList.remove('low-stock');
+            }
+            
+            // Highlight selected size
+            if (selectedSize === size) {
+                btn.classList.add('selected', 'border-primary', 'bg-primary/10', 'text-white');
+                btn.classList.remove('border-white/10', 'text-gray-300');
+            } else {
+                btn.classList.remove('selected', 'border-primary', 'bg-primary/10', 'text-white');
+                btn.classList.add('border-white/10', 'text-gray-300');
+            }
+        });
+    }
+
+    // Get available colors for a specific size
+    function getAvailableColorsForSize(size) {
+        if (!productVariants.length) return productAvailableColors;
+        
+        const colors = new Set();
+        productVariants.forEach(variant => {
+            if (variant.size === size && variant.stock > 0) {
+                colors.add(variant.color);
+            }
+        });
+        
+        return Array.from(colors);
+    }
+
+    // Get available sizes for a specific color
+    function getAvailableSizesForColor(color) {
+        if (!productVariants.length) return productAvailableSizes;
+        
+        const sizes = new Set();
+        productVariants.forEach(variant => {
+            if (variant.color === color && variant.stock > 0) {
+                sizes.add(variant.size);
+            }
+        });
+        
+        return Array.from(sizes);
+    }
+
+    // Find variant by size and color
+    function findVariant(size, color) {
+        if (!productVariants || !productVariants.length) return null;
+        
+        return productVariants.find(v => 
+            v.size === size && v.color === color
+        );
+    }
+
+    // Check variant stock and update UI
+    async function checkVariant() {
+        // If admin, don't process cart functionality
+        if (isAdminUser) return;
+        
+        const addToCartBtn = document.getElementById('add-to-cart-btn');
+        const notifyMeBtn = document.getElementById('notify-me-btn');
+        const stockStatus = document.getElementById('stock-status');
+        const variantStock = document.getElementById('variant-stock');
+        const stockCount = document.getElementById('stock-count');
+        const notifySuccessMsg = document.getElementById('notify-success-message');
+        
+        // Hide notify success message when checking new variant
+        notifySuccessMsg.classList.add('hidden');
+        
+        if (!selectedSize || !selectedColor || !currentProductId) {
+            // No selection made - show Add to Cart button disabled
+            addToCartBtn.classList.remove('hidden');
+            addToCartBtn.disabled = true;
+            addToCartBtn.textContent = 'Select Size & Color';
+            notifyMeBtn.classList.add('hidden');
+            stockStatus.innerHTML = '<span class="material-symbols-outlined text-gray-400">info</span><span class="text-gray-400">Select options to see availability</span>';
+            variantStock.classList.add('hidden');
+            return;
+        }
+        
+        const variant = findVariant(selectedSize, selectedColor);
+        const availableStock = variant ? (variant.stock || 0) : 0;
+        
+        // Update stock display
+        stockCount.textContent = availableStock;
+        
+        if (availableStock > 0) {
+            // In Stock - Show Add to Cart button
+            addToCartBtn.classList.remove('hidden');
+            addToCartBtn.disabled = false;
+            addToCartBtn.textContent = 'Add to Cart & Checkout';
+            notifyMeBtn.classList.add('hidden');
+            
+            variantStock.classList.remove('hidden');
+            
+            // Stock status messages
+            if (availableStock < 5) {
+                stockStatus.innerHTML = '<span class="material-symbols-outlined text-yellow-400">warning</span><span class="text-yellow-400">Low Stock - Only ' + availableStock + ' left</span>';
+            } else if (availableStock < 10) {
+                stockStatus.innerHTML = '<span class="material-symbols-outlined text-green-400">check_circle</span><span class="text-green-400">In Stock - ' + availableStock + ' available</span>';
+            } else {
+                stockStatus.innerHTML = '<span class="material-symbols-outlined text-green-400">check_circle</span><span class="text-green-400">In Stock - Ships in 1-2 days</span>';
+            }
+        } else {
+            // Out of Stock - Show Notify Me button
+            addToCartBtn.classList.add('hidden');
+            notifyMeBtn.classList.remove('hidden');
+            
+            variantStock.classList.add('hidden');
+            stockStatus.innerHTML = '<span class="material-symbols-outlined text-red-400">cancel</span><span class="text-red-400">Out of Stock</span>';
+        }
+    }
+    
+    // Add to Cart
+    document.addEventListener('DOMContentLoaded', function() {
+        const addToCartBtn = document.getElementById('add-to-cart-btn');
+        if (addToCartBtn) {
+            addToCartBtn.addEventListener('click', function() {
+                if (this.disabled || isAdminUser) return;
+                
+                const id = this.getAttribute('data-id');
+                const name = this.getAttribute('data-name');
+                const price = parseFloat(this.getAttribute('data-price'));
+                const image = this.getAttribute('data-image');
+
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                
+                // Find item with same ID AND same size AND same color
+                let existingItem = cart.find(item => 
+                    item.id === id && 
+                    item.selectedSize === selectedSize && 
+                    item.selectedColor === selectedColor
+                );
+
+                if (existingItem) {
+                    // Check if we have enough stock
+                    const variant = findVariant(selectedSize, selectedColor);
+                    if (variant && existingItem.quantity >= variant.stock) {
+                        if (typeof showToast === "function") {
+                            showToast("Cannot add more - limited stock available", 'warning');
+                        }
+                        return;
+                    }
+                    
+                    // Increment quantity if same variant exists
+                    existingItem.quantity += 1;
+                } else {
+                    // Add new item with variant info
+                    cart.push({ 
+                        id: id, 
+                        name: name, 
+                        price: price, 
+                        image: image, 
+                        quantity: 1,
+                        selectedSize: selectedSize,
+                        selectedColor: selectedColor
+                    });
+                }
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                // Update badge if function exists
+                if (typeof updateCartCount === "function") {
+                    updateCartCount();
+                }
+
+                // Show success message
+                if (typeof showToast === "function") {
+                    showToast("Added to cart!", 'success');
+                }
+
+                setTimeout(() => {
+                    window.location.href = '/cart';
+                }, 500);
+            });
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends "public/base.html" %}
+{% block title %}Order Confirmed | Huckberry{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-background-dark flex items-center justify-center px-4 py-16">
+    <div class="max-w-lg w-full">
+        
+        <!-- Success Animation -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-green-500/20 mb-6 animate-bounce-slow">
+                <span class="material-symbols-outlined text-green-500 text-5xl">check_circle</span>
+            </div>
+            <h1 class="text-3xl font-bold text-white mb-2">Order Confirmed!</h1>
+            <p class="text-gray-400">Thank you for your purchase</p>
+        </div>
+
+        <!-- Order Details Card -->
+        <div class="bg-surface-dark rounded-xl border border-white/10 overflow-hidden">
+            
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-green-500/10 to-emerald-500/10 p-6 border-b border-white/10">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Order Number</p>
+                        <p class="text-white font-mono font-bold">{{ purchase_id or session_id[:16] if session_id else 'N/A' }}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-gray-400 text-sm">Total Paid</p>
+                        <p class="text-2xl font-bold text-primary">${{ "%.2f"|format(amount_total) if amount_total else '0.00' }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6 space-y-6">
+                
+                <!-- Email Confirmation -->
+                <div class="flex items-start gap-4 p-4 bg-white/5 rounded-lg">
+                    <span class="material-symbols-outlined text-primary flex-shrink-0">mail</span>
+                    <div>
+                        <p class="text-white font-medium">Confirmation email sent</p>
+                        <p class="text-gray-400 text-sm">We've sent order details to <span class="text-white">{{ customer_email or user_email or 'your email' }}</span></p>
+                    </div>
+                </div>
+
+                <!-- Order Items -->
+                {% if order_items %}
+                <div>
+                    <h3 class="text-white font-medium mb-3 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">inventory_2</span>
+                        Items Ordered
+                    </h3>
+                    <ul class="space-y-3">
+                        {% for item in order_items %}
+                        <li class="flex justify-between text-sm">
+                            <span class="text-gray-400">
+                                {{ item.name }} × {{ item.quantity }}
+                                {% if item.size or item.color %}
+                                <span class="text-gray-500">({{ item.size }}{% if item.size and item.color %}, {% endif %}{{ item.color }})</span>
+                                {% endif %}
+                            </span>
+                            <span class="text-white">${{ "%.2f"|format(item.price * item.quantity) }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <!-- What's Next -->
+                <div class="border-t border-white/10 pt-6">
+                    <h3 class="text-white font-medium mb-4">What happens next?</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3 text-sm">
+                            <span class="flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-primary/20 text-primary text-xs font-bold">1</span>
+                            <span class="text-gray-400">We're preparing your order for shipment</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm">
+                            <span class="flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-primary/20 text-primary text-xs font-bold">2</span>
+                            <span class="text-gray-400">You'll receive a shipping confirmation email with tracking</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-sm">
+                            <span class="flex-shrink-0 flex items-center justify-center w-5 h-5 rounded-full bg-primary/20 text-primary text-xs font-bold">3</span>
+                            <span class="text-gray-400">Your order will arrive within 5-7 business days</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="p-6 bg-white/5 border-t border-white/10 space-y-3">
+                <a href="/account" class="block w-full text-center rounded-md bg-primary px-4 py-3 text-base font-bold text-background-dark hover:bg-white transition-colors">
+                    View Order History
+                </a>
+                <a href="/category" class="block w-full text-center rounded-md bg-white/10 px-4 py-3 text-base font-medium text-white hover:bg-white/20 transition-colors">
+                    Continue Shopping
+                </a>
+            </div>
+        </div>
+
+        <!-- Support Info -->
+        <p class="text-center text-gray-500 text-sm mt-8">
+            Questions about your order? Contact us at 
+            <a href="mailto:support@huckberry.com" class="text-primary hover:underline">support@huckberry.com</a>
+        </p>
+    </div>
+</div>
+
+<style>
+@keyframes bounce-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+.animate-bounce-slow {
+    animation: bounce-slow 2s ease-in-out infinite;
+}
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Clear any remaining cart data
+document.addEventListener('DOMContentLoaded', function() {
+    localStorage.removeItem('cart');
+    localStorage.removeItem('cart_backup');
+});
+</script>
+{% endblock %}
